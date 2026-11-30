@@ -1,0 +1,27 @@
+import "./globals.css";
+import type { Metadata } from "next";
+import { I18nProvider } from "@/lib/i18n";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import Cursor from "@/components/Cursor";
+
+export const metadata: Metadata = { title: "揪式桌遊 JieShi Games", description: "桌遊資料庫、教學、揪團、擲骰、計分、語音主持" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-Hant" data-theme="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+      </head>
+      <body>
+        <I18nProvider>
+          <Cursor />
+          <Nav />
+          <main className="min-h-screen pt-24">{children}</main>
+          <Footer />
+        </I18nProvider>
+      </body>
+    </html>
+  );
+}

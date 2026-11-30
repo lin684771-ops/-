@@ -1,0 +1,29 @@
+"use client";
+import { motion } from "framer-motion";
+import { funds } from "@/lib/data";
+import { useI18n } from "@/lib/i18n";
+import { PageHead, Reveal, Tilt } from "@/components/ui";
+export default function Fund() {
+  const { t, L } = useI18n();
+  return (
+    <>
+      <PageHead title={t("nav.fund")} />
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3">
+        {funds.map((f, i) => {
+          const p = Math.round((f.raised / f.goal) * 100);
+          return (
+            <Reveal key={f.id} delay={i * .08}>
+              <Tilt><div className="card overflow-hidden">
+                <div className="grid h-44 place-items-center text-7xl" style={{ background: `linear-gradient(135deg, ${f.color}, #14110F)` }}>{f.emoji}</div>
+                <div className="p-5"><h3 className="display text-2xl font-bold">{L(f.name)}</h3>
+                  <div className="mt-4 h-3 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-gold" initial={{ width: 0 }} whileInView={{ width: `${Math.min(p, 100)}%` }} viewport={{ once: true }} transition={{ duration: 1.3 }} /></div>
+                  <div className="mt-3 flex justify-between text-sm"><span className="font-bold text-gold">{p}%</span><span>{t("raised")} NT${f.raised.toLocaleString()}</span><span className="text-muted">{f.days} {t("daysLeft")}</span></div>
+                  <a href="#" className="btn btn-red mt-4 w-full justify-center">→</a></div>
+              </div></Tilt>
+            </Reveal>
+          );
+        })}
+      </div>
+    </>
+  );
+}
