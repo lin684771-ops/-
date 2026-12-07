@@ -14,16 +14,16 @@ export const games: Game[] = [
   { id: "catan", name: b("卡坦島", "Catan"), emoji: "🌾", color: "#D7863D", players: "3-4", time: 90, tags: ["策略", "家庭"],
     desc: b("收集資源、交易、建設村莊與道路，成為卡坦島的霸主。", "Collect, trade and build settlements to rule the island."),
     stats: { difficulty: 3, strategy: 4, luck: 3, interaction: 5, replay: 5 }, rating: 4.4, votes: 1280, buy: "#", video: "#" },
-  { id: "pandemic", name: b("瘟疫危機", "Pandemic"), emoji: "🧪", color: "#2B8A8A", players: "2-4", time: 45, tags: ["合作", "策略"],
+  { id: "pandemic", name: b("瘟疫危機", "Pandemic"), emoji: "🧪", color: "#2FA39A", players: "2-4", time: 45, tags: ["合作", "策略"],
     desc: b("全員合作對抗全球疫情，在爆發前找出解藥。", "Work together to cure diseases before the world falls."),
     stats: { difficulty: 3, strategy: 4, luck: 2, interaction: 4, replay: 4 }, rating: 4.3, votes: 960, buy: "#", video: "#" },
-  { id: "codenames", name: b("密碼領域", "Codenames"), emoji: "🕵️", color: "#D7263D", players: "4-8", time: 20, tags: ["派對", "推理", "輕度"],
+  { id: "codenames", name: b("密碼領域", "Codenames"), emoji: "🕵️", color: "#8B5CF6", players: "4-8", time: 20, tags: ["派對", "推理", "輕度"],
     desc: b("用一個詞暗示隊友找出所有己方特務。", "Give one-word clues to find your agents."),
     stats: { difficulty: 1, strategy: 2, luck: 2, interaction: 5, replay: 5 }, rating: 4.2, votes: 2040, buy: "#", video: "#" },
-  { id: "wingspan", name: b("展翅翱翔", "Wingspan"), emoji: "🦉", color: "#4A7FB5", players: "1-5", time: 60, tags: ["卡牌", "策略", "家庭"],
+  { id: "wingspan", name: b("展翅翱翔", "Wingspan"), emoji: "🦉", color: "#5B8DEF", players: "1-5", time: 60, tags: ["卡牌", "策略", "家庭"],
     desc: b("打造鳥類保護區，收集卡牌與食物，組出引擎。", "Build an aviary and chain card engines."),
     stats: { difficulty: 3, strategy: 4, luck: 2, interaction: 2, replay: 4 }, rating: 4.5, votes: 1510, buy: "#", video: "#" },
-  { id: "gloomhaven", name: b("幽港迷城", "Gloomhaven"), emoji: "⚔️", color: "#6B3FA0", players: "1-4", time: 120, tags: ["重度", "合作", "策略"],
+  { id: "gloomhaven", name: b("幽港迷城", "Gloomhaven"), emoji: "⚔️", color: "#B24BF3", players: "1-4", time: 120, tags: ["重度", "合作", "策略"],
     desc: b("史詩級戰役，角色會成長，選擇會改變世界。", "Epic campaign where choices reshape the world."),
     stats: { difficulty: 5, strategy: 5, luck: 2, interaction: 3, replay: 5 }, rating: 4.7, votes: 780, buy: "#", video: "#" },
   { id: "dixit", name: b("妙語說書人", "Dixit"), emoji: "🎨", color: "#E56B9B", players: "3-6", time: 30, tags: ["派對", "家庭", "輕度"],
@@ -32,10 +32,10 @@ export const games: Game[] = [
 ];
 
 export const news = [
-  { id: 1, tag: "新品", title: b("《展翅翱翔》亞洲版新擴充確認發售", "Wingspan Asia expansion confirmed"), date: "11/28", color: "#4A7FB5" },
-  { id: 2, tag: "活動", title: b("台北桌遊展 2027 售票開跑", "Taipei Board Game Expo 2027 tickets open"), date: "11/26", color: "#D7263D" },
-  { id: 3, tag: "評測", title: b("本月最值得入手的五款輕度遊戲", "Five light games worth buying this month"), date: "11/24", color: "#F2B134" },
-  { id: 4, tag: "產業", title: b("獨立設計師在募資平台的新趨勢", "New trends for indie designers on crowdfunding"), date: "11/20", color: "#2B8A8A" },
+  { id: 1, tag: "新品", title: b("《展翅翱翔》亞洲版新擴充確認發售", "Wingspan Asia expansion confirmed"), date: "11/28", color: "#5B8DEF" },
+  { id: 2, tag: "活動", title: b("台北桌遊展 2027 售票開跑", "Taipei Board Game Expo 2027 tickets open"), date: "11/26", color: "#8B5CF6" },
+  { id: 3, tag: "評測", title: b("本月最值得入手的五款輕度遊戲", "Five light games worth buying this month"), date: "11/24", color: "#E0A93B" },
+  { id: 4, tag: "產業", title: b("獨立設計師在募資平台的新趨勢", "New trends for indie designers on crowdfunding"), date: "11/20", color: "#2FA39A" },
 ];
 
 export const comments = [
@@ -52,9 +52,9 @@ export const posts = [
 ];
 
 export const funds = [
-  { id: 1, name: b("星海行商", "Star Traders"), emoji: "🚀", goal: 800000, raised: 1260000, days: 12, color: "#4A7FB5" },
+  { id: 1, name: b("星海行商", "Star Traders"), emoji: "🚀", goal: 800000, raised: 1260000, days: 12, color: "#5B8DEF" },
   { id: 2, name: b("貓咪咖啡廳", "Cat Café"), emoji: "🐱", goal: 300000, raised: 187000, days: 21, color: "#E56B9B" },
-  { id: 3, name: b("龍脈", "Dragon Veins"), emoji: "🐉", goal: 1000000, raised: 412000, days: 30, color: "#D7263D" },
+  { id: 3, name: b("龍脈", "Dragon Veins"), emoji: "🐉", goal: 1000000, raised: 412000, days: 30, color: "#8B5CF6" },
 ];
 
 export const groups = [
@@ -79,16 +79,16 @@ export const learn = {
 
 export const stories = {
   larp: [
-    { id: 1, title: b("王城的最後一夜", "Last Night of the Citadel"), meta: b("12 人・4 小時", "12 ppl · 4h"), emoji: "🏰", color: "#6B3FA0" },
-    { id: 2, title: b("賽博刺客", "Cyber Assassin"), meta: b("8 人・3 小時", "8 ppl · 3h"), emoji: "🤖", color: "#2B8A8A" },
+    { id: 1, title: b("王城的最後一夜", "Last Night of the Citadel"), meta: b("12 人・4 小時", "12 ppl · 4h"), emoji: "🏰", color: "#B24BF3" },
+    { id: 2, title: b("賽博刺客", "Cyber Assassin"), meta: b("8 人・3 小時", "8 ppl · 3h"), emoji: "🤖", color: "#2FA39A" },
   ],
   murder: [
-    { id: 1, title: b("雨夜山莊", "Rainy Night Manor"), meta: b("6 人・硬核推理", "6 ppl · hardcore"), emoji: "🌧️", color: "#4A7FB5" },
-    { id: 2, title: b("戲班驚魂", "Opera Troupe Terror"), meta: b("7 人・情感機制", "7 ppl · emotional"), emoji: "🎭", color: "#D7263D" },
-    { id: 3, title: b("最後的晚餐", "The Last Supper"), meta: b("5 人・歡樂", "5 ppl · fun"), emoji: "🍷", color: "#F2B134" },
+    { id: 1, title: b("雨夜山莊", "Rainy Night Manor"), meta: b("6 人・硬核推理", "6 ppl · hardcore"), emoji: "🌧️", color: "#5B8DEF" },
+    { id: 2, title: b("戲班驚魂", "Opera Troupe Terror"), meta: b("7 人・情感機制", "7 ppl · emotional"), emoji: "🎭", color: "#8B5CF6" },
+    { id: 3, title: b("最後的晚餐", "The Last Supper"), meta: b("5 人・歡樂", "5 ppl · fun"), emoji: "🍷", color: "#E0A93B" },
   ],
   trpg: [
     { id: 1, title: b("失落神殿的回聲", "Echoes of the Lost Temple"), meta: b("by 墨羽・5E", "by Moyu · 5E"), emoji: "🗿", color: "#D7863D" },
-    { id: 2, title: b("霓虹夜行者", "Neon Nightwalker"), meta: b("by Kira・自製系統", "by Kira · homebrew"), emoji: "🌃", color: "#6B3FA0" },
+    { id: 2, title: b("霓虹夜行者", "Neon Nightwalker"), meta: b("by Kira・自製系統", "by Kira · homebrew"), emoji: "🌃", color: "#B24BF3" },
   ],
 };

@@ -14,7 +14,7 @@ export default function Fund() {
           return (
             <Reveal key={f.id} delay={i * .08}>
               <Tilt><div className="card overflow-hidden">
-                <div className="grid h-44 place-items-center text-7xl" style={{ background: `linear-gradient(135deg, ${f.color}, #14110F)` }}>{f.emoji}</div>
+                <div className="grid h-44 place-items-center text-7xl" style={{ background: `linear-gradient(135deg, ${f.color}, #0B0912)` }}>{f.emoji}</div>
                 <div className="p-5"><h3 className="display text-2xl font-bold">{L(f.name)}</h3>
                   <div className="mt-4 h-3 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-gold" initial={{ width: 0 }} whileInView={{ width: `${Math.min(p, 100)}%` }} viewport={{ once: true }} transition={{ duration: 1.3 }} /></div>
                   <div className="mt-3 flex justify-between text-sm"><span className="font-bold text-gold">{p}%</span><span>{t("raised")} NT${f.raised.toLocaleString()}</span><span className="text-muted">{f.days} {t("daysLeft")}</span></div>

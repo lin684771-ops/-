@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { PageHead } from "@/components/ui";
 import ToolTabs from "@/components/ToolTabs";
 
-const colors = ["#D7263D", "#F2B134", "#4A7FB5", "#2B8A8A", "#E56B9B", "#6B3FA0"];
+const colors = ["#8B5CF6", "#E0A93B", "#5B8DEF", "#2FA39A", "#E56B9B", "#B24BF3"];
 export default function Score() {
   const { t } = useI18n();
   const [ps, setPs] = useState([{ n: "阿凱", s: 12 }, { n: "Momo", s: 8 }, { n: "小熊", s: 5 }]);
@@ -19,9 +19,9 @@ export default function Score() {
       <ToolTabs />
       <div className="mx-auto max-w-4xl space-y-3 px-5">
         {rank.map((p, pos) => (
-          <motion.div layout key={p.i} transition={{ type: "spring", stiffness: 300, damping: 30 }} className="card relative overflow-hidden p-5">
+          <motion.div layout key={p.i} transition={{ type: "spring", stiffness: 300, damping: 30 }} className="card relative overflow-hidden p-3 sm:p-5">
             <motion.div className="absolute inset-y-0 left-0 opacity-25" style={{ background: colors[p.i % 6] }} animate={{ width: `${(p.s / max) * 100}%` }} />
-            <div className="relative flex items-center gap-4">
+            <div className="relative flex flex-wrap items-center gap-2 sm:gap-4">
               <span className="display w-10 text-4xl font-bold text-gold">{pos + 1}</span>
               <b className="flex-1 text-xl">{p.n}</b>
               <button className="chip" onClick={() => add(p.i, -1)}>−</button>

@@ -11,12 +11,12 @@ export default function Home() {
   const { t, L } = useI18n();
   return (
     <>
-      <section className="relative mx-auto max-w-7xl overflow-hidden px-5 pb-16 pt-10">
+      <section className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-12 pt-6 sm:px-5">
         <div className="blob -left-20 top-0 h-80 w-80 bg-dice" />
         <div className="blob right-0 top-40 h-96 w-96 bg-felt" style={{ animationDelay: "-5s" }} />
         <div className="blob bottom-0 left-1/3 h-64 w-64 bg-gold" style={{ animationDelay: "-9s", opacity: .25 }} />
         <div className="relative">
-          <h1 className="display text-[18vw] font-bold md:text-[13rem]">
+          <h1 className="display text-[22vw] font-bold md:text-[13rem]">
             {[t("hero.a"), t("hero.b")].map((w, i) => (
               <span key={i} className="block overflow-hidden">
                 <motion.span className={`block ${i ? "text-gold" : ""}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1, delay: .15 * i, ease: [.2, .8, .2, 1] }}>{w}</motion.span>
@@ -38,13 +38,13 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="mx-auto max-w-7xl px-5 pt-20">
-        <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-5xl font-bold">{t("hot")}</h2><Link href="/games" className="underline">{t("more")}</Link></div></Reveal>
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-20">
+        <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">{t("hot")}</h2><Link href="/games" className="underline">{t("more")}</Link></div></Reveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{games.slice(0, 6).map((g, i) => <Reveal key={g.id} delay={i * .06}><GameCard g={g} /></Reveal>)}</div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24">
-        <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-5xl font-bold">{t("latest")}</h2><Link href="/news" className="underline">{t("more")}</Link></div></Reveal>
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-24">
+        <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">{t("latest")}</h2><Link href="/news" className="underline">{t("more")}</Link></div></Reveal>
         <div className="grid gap-4 md:grid-cols-2">
           {news.map((n, i) => (
             <Reveal key={n.id} delay={i * .06}>
@@ -58,7 +58,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24">
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-24">
         <Reveal><h2 className="display mb-8 text-5xl font-bold">🔥 {t("nav.fund")}</h2></Reveal>
         <div className="grid gap-4 md:grid-cols-3">
           {funds.map((f, i) => {

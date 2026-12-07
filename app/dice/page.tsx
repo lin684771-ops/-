@@ -28,10 +28,10 @@ export default function Dice() {
       <PageHead title={t("nav.tools")} />
       <ToolTabs />
       <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-[2fr_1fr]">
-        <div className="card p-8">
+        <div className="card p-4 sm:p-8">
           <div className="mb-6 flex flex-wrap gap-2">{sides.map((s) => <button key={s} className={`chip ${s === side ? "on" : ""}`} onClick={() => setSide(s)}>d{s}</button>)}
             <span className="ml-auto flex items-center gap-2"><button className="chip" onClick={() => setCount(Math.max(1, count - 1))}>−</button><b>{count}</b><button className="chip" onClick={() => setCount(Math.min(6, count + 1))}>+</button></span></div>
-          <div className="flex min-h-[200px] flex-wrap items-center justify-center gap-10 py-6">
+          <div className="flex min-h-[200px] flex-wrap items-center justify-center gap-6 py-6 sm:gap-10">
             {Array.from({ length: count }).map((_, i) => side === 6 ? (
               <div className="scene" key={i}><div className="cube" style={{ transform: `rotateX(${spin * 720}deg) rotateY(${spin * 720}deg) ${rot[vals[i] ?? 1]}` }}>
                 {[1, 2, 3, 4, 5, 6].map((n) => <div key={n} className={`face f${n}`}>{n}</div>)}</div></div>

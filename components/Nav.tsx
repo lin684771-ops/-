@@ -24,7 +24,7 @@ export default function Nav() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5">
-          <Link href="/" className="display flex items-center gap-2 text-xl font-bold">
+          <Link href="/" className="display flex items-center gap-2 whitespace-nowrap text-lg font-bold sm:text-xl">
             <motion.span whileHover={{ rotate: 180 }} className="grid h-9 w-9 place-items-center rounded-lg bg-dice text-white">⚅</motion.span>
             {t("brand")}
           </Link>
@@ -35,15 +35,15 @@ export default function Nav() {
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <button onClick={() => setOpen(true)} className="hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted hover:border-gold md:flex">
               🔍 {t("search").slice(0, 8)}… <kbd className="rounded bg-line px-1.5 text-xs">⌘K</kbd>
             </button>
-            <button onClick={() => setOpen(true)} className="md:hidden" aria-label="search">🔍</button>
+            <button onClick={() => setOpen(true)} className="grid h-10 w-10 place-items-center md:hidden" aria-label="search">🔍</button>
             <button onClick={() => setLang(lang === "zh" ? "en" : "zh")} className="chip">{lang === "zh" ? "EN" : "中"}</button>
             <button onClick={() => setLight(!light)} className="chip" aria-label="theme">{light ? "🌙" : "☀️"}</button>
-            <Link href="/login" className="btn btn-gold hidden !py-2 text-sm sm:inline-flex">{t("nav.login")}</Link>
-            <button className="lg:hidden" onClick={() => setMenu(!menu)} aria-label="menu">☰</button>
+            <Link href="/login" className="btn btn-gold !py-2 text-sm whitespace-nowrap max-sm:!hidden">{t("nav.login")}</Link>
+            <button className="grid h-10 w-10 place-items-center lg:hidden" onClick={() => setMenu(!menu)} aria-label="menu">☰</button>
           </div>
         </div>
         <AnimatePresence>

@@ -20,7 +20,7 @@ export default function Voice() {
             const m = muted.includes(i); const sp = talk === i && !m;
             return (
               <div key={i} className="card flex flex-col items-center gap-3 p-6">
-                <div className={`grid h-20 w-20 place-items-center rounded-full text-3xl font-bold text-ink ${sp ? "speaking" : ""}`} style={{ background: p.host ? "#F2B134" : "#F4E9D3" }}>{p.n[0]}</div>
+                <div className={`grid h-20 w-20 place-items-center rounded-full text-3xl font-bold text-ink ${sp ? "speaking" : ""}`} style={{ background: p.host ? "#E0A93B" : "#F4E9D3" }}>{p.n[0]}</div>
                 <b>{p.n}</b>{p.host && <span className="chip on">{t("host")}</span>}
                 {!p.host && <button className="chip" onClick={() => setMuted(m ? muted.filter((x) => x !== i) : [...muted, i])}>{m ? `🔇 ${t("unmute")}` : `🎙 ${t("mute")}`}</button>}
               </div>

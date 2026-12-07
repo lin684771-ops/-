@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import { I18nProvider } from "@/lib/i18n";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import BottomBar from "@/components/BottomBar";
 import Cursor from "@/components/Cursor";
 
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0B0912" };
 export const metadata: Metadata = { title: "揪式桌遊 JieShi Games", description: "桌遊資料庫、教學、揪團、擲骰、計分、語音主持" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -18,8 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <I18nProvider>
           <Cursor />
           <Nav />
-          <main className="min-h-screen pt-24">{children}</main>
+          <main className="min-h-screen pb-20 pt-20 lg:pb-0 lg:pt-24">{children}</main>
           <Footer />
+          <BottomBar />
         </I18nProvider>
       </body>
     </html>

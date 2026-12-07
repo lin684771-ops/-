@@ -6,6 +6,7 @@ export type Bi = { zh: string; en: string };
 
 const dict: Record<string, Bi> = {
   brand: { zh: "揪式桌遊", en: "JieShi Games" },
+  "nav.home": { zh: "首頁", en: "Home" },
   "nav.games": { zh: "桌遊", en: "Games" },
   "nav.news": { zh: "新聞", en: "News" },
   "nav.learn": { zh: "教學", en: "Learn" },
