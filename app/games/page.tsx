@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { games, tags } from "@/lib/data";
+import { tags } from "@/lib/data";
+import { useGames } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { GameCard, PageHead } from "@/components/ui";
 
 export default function Games() {
   const { t } = useI18n();
+  const { games } = useGames();
   const [sel, setSel] = useState<string[]>([]);
   const list = games.filter((g) => sel.every((s) => g.tags.includes(s)));
   const toggle = (x: string) => setSel(sel.includes(x) ? sel.filter((y) => y !== x) : [...sel, x]);

@@ -2,22 +2,29 @@
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { games, comments as seed } from "@/lib/data";
+import { comments as seed } from "@/lib/data";
+import { useEffect } from "react";
+import { useGames, fetchComments, postComment, toggleLike, rateGame, Cmt } from "@/lib/api";
+import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { Radar, Reveal } from "@/components/ui";
 
 export default function Detail() {
   const { id } = useParams<{ id: string }>();
   const { t, L, lang } = useI18n();
+  const { games } = useGames();
   const g = games.find((x) => x.id === id) ?? games[0];
-  const [list, setList] = useState(seed.map((c) => ({ ...c, liked: false, text: c.text })));
+  const [list, setList] = useState<Cmt[]>(seed.map((c) => ({ id: c.id, user: c.user, text: c.text.zh, likes: c.likes, liked: false, time: c.time })));
+  const [liveC, setLiveC] = useState(false);
+  const reload = () => fetchComments(id).then((d) => { if (d) { setList(d); setLiveC(true); } });
+  useEffect(() => { reload(); }, [id]);
   const [txt, setTxt] = useState("");
   const [my, setMy] = useState(0);
   const sorted = [...list].sort((a, b) => b.likes - a.likes);
   const labels = lang === "zh" ? ["難度", "策略", "運氣", "互動", "重玩性"] : ["Difficulty", "Strategy", "Luck", "Interaction", "Replay"];
   const vals = Object.values(g.stats);
-  const like = (i: number) => setList(list.map((c) => c.id === i ? { ...c, likes: c.likes + (c.liked ? -1 : 1), liked: !c.liked } : c));
-  const post = () => { if (!txt.trim()) return; setList([{ id: Date.now(), user: "我", text: { zh: txt, en: txt }, likes: 0, time: "now", liked: false }, ...list]); setTxt(""); };
+  const like = (i: number) => { if (liveC) { const c = list.find((x) => x.id === i)!; toggleLike(i, c.liked).then(reload); return; } setList(list.map((c) => c.id === i ? { ...c, likes: c.likes + (c.liked ? -1 : 1), liked: !c.liked } : c)); };
+  const post = async () => { if (!txt.trim()) return; if (liveC) { if (await postComment(id, txt)) { setTxt(""); reload(); } return; } setList([{ id: Date.now(), user: "我", text: txt, likes: 0, time: "now", liked: false }, ...list]); setTxt(""); };
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-5">
@@ -36,7 +43,7 @@ export default function Detail() {
         <div className="card flex justify-center p-5 sm:p-8"><Radar stats={vals} labels={labels} /></div>
         <div className="card p-5 sm:p-8">
           <h2 className="display mb-4 text-3xl font-bold">{t("rate")}</h2>
-          <div className="flex gap-2 text-4xl">{[1, 2, 3, 4, 5].map((s) => <motion.button key={s} whileHover={{ scale: 1.3, rotate: 15 }} whileTap={{ scale: .8 }} onClick={() => setMy(s)} className={s <= my ? "text-gold" : "text-line"}>★</motion.button>)}</div>
+          <div className="flex gap-2 text-4xl">{[1, 2, 3, 4, 5].map((s) => <motion.button key={s} whileHover={{ scale: 1.3, rotate: 15 }} whileTap={{ scale: .8 }} onClick={() => { setMy(s); if (supabaseReady) rateGame(g.id, s); }} className={s <= my ? "text-gold" : "text-line"}>★</motion.button>)}</div>
           <div className="mt-6 space-y-3">{labels.map((l, i) => (
             <div key={l}><div className="mb-1 flex justify-between text-sm"><span>{l}</span><span>{vals[i]}/5</span></div>
               <div className="h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-gold" initial={{ width: 0 }} whileInView={{ width: `${vals[i] * 20}%` }} viewport={{ once: true }} transition={{ duration: 1 }} /></div></div>
@@ -55,7 +62,7 @@ export default function Detail() {
             <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 30 }} key={c.id} className={`card p-5 ${i === 0 && c.likes > 0 ? "!border-gold" : ""}`}>
               <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-full bg-dice font-bold text-white">{c.user[0]}</span><b>{c.user}</b><span className="text-sm text-muted">{c.time}</span>
                 {i === 0 && c.likes > 0 && <span className="chip on ml-auto">📌 {t("topPinned")}</span>}</div>
-              <p className="mt-2">{L(c.text)}</p>
+              <p className="mt-2">{c.text}</p>
               <motion.button whileTap={{ scale: 1.4 }} onClick={() => like(c.id)} className={`mt-2 text-sm ${c.liked ? "text-dice" : "text-muted"}`}>{c.liked ? "❤️" : "🤍"} {c.likes}</motion.button>
             </motion.div>
           ))}

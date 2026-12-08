@@ -2,11 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { games, comments, posts } from "@/lib/data";
+import { comments, posts } from "@/lib/data";
+import { useGames } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 export default function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, L } = useI18n();
+  const { games } = useGames();
   const [q, setQ] = useState("");
   const ref = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -22,7 +24,7 @@ export default function SearchPalette({ open, onClose }: { open: boolean; onClos
       ...comments.filter((c) => m(c.text.zh) || m(c.text.en)).map((c) => ({ k: "💬", type: "comment", label: L(c.text), sub: c.user, href: "/games/catan" })),
       ...posts.filter((p) => m(p.title.zh) || m(p.title.en)).map((p) => ({ k: "📌", type: "post", label: L(p.title), sub: p.board, href: "/forum" })),
     ];
-  }, [q, L]);
+  }, [q, L, games]);
 
   return (
     <AnimatePresence>

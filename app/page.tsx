@@ -2,13 +2,15 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { games, news, funds } from "@/lib/data";
+import { news, funds } from "@/lib/data";
+import { useGames } from "@/lib/api";
 import { GameCard, Reveal } from "@/components/ui";
 
 const words = ["卡坦島", "Codenames", "劇本殺", "TRPG", "Wingspan", "Larp", "瘟疫危機", "Dixit"];
 
 export default function Home() {
   const { t, L } = useI18n();
+  const { games } = useGames();
   return (
     <>
       <section className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-12 pt-6 sm:px-5">
