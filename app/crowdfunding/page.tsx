@@ -1,10 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
-import { funds } from "@/lib/data";
+import { funds as mock } from "@/lib/data";
+import { useLive, fetchFunds } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { PageHead, Reveal, Tilt } from "@/components/ui";
 export default function Fund() {
   const { t, L } = useI18n();
+  const { data: funds } = useLive(fetchFunds, mock);
   return (
     <>
       <PageHead title={t("nav.fund")} />

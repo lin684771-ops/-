@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { saveRoll, fetchRolls, subscribeRolls, Roll } from "@/lib/api";
+import { supabaseReady } from "@/lib/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { PageHead } from "@/components/ui";
@@ -16,10 +18,13 @@ export default function Dice() {
   const [spin, setSpin] = useState(0);
   const [hist, setHist] = useState<{ s: string; sum: number }[]>([]);
 
+  const [live, setLive] = useState<Roll[] | null>(null);
+  useEffect(() => { if (!supabaseReady) return; const load = () => fetchRolls().then(setLive); load(); return subscribeRolls(load); }, []);
   const roll = () => {
     const v = Array.from({ length: count }, () => 1 + Math.floor(Math.random() * side));
     setVals(v); setSpin((x) => x + 1);
-    setHist([{ s: `${count}d${side}: ${v.join(" + ")}`, sum: v.reduce((a, b) => a + b, 0) }, ...hist].slice(0, 8));
+    const expr = `${count}d${side}: ${v.join(" + ")}`; const total = v.reduce((a, b) => a + b, 0);
+    setHist([{ s: expr, sum: total }, ...hist].slice(0, 8)); saveRoll(expr, total);
   };
   const sum = vals.reduce((a, b) => a + b, 0);
 
@@ -44,7 +49,7 @@ export default function Dice() {
             <button onClick={roll} className="btn btn-red mt-4 !px-10 !py-4 text-xl">🎲 {t("roll")}</button></div>
         </div>
         <div className="card p-6"><h3 className="display mb-3 text-2xl font-bold">{t("history")}</h3>
-          <AnimatePresence initial={false}>{hist.map((h, i) => (
+          <AnimatePresence initial={false}>{(live?.length ? live.map((r) => ({ s: `${r.user ? r.user + " · " : ""}${r.expr}`, sum: r.total })) : hist).map((h, i) => (
             <motion.div key={h.s + i + hist.length} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} className="flex justify-between border-b border-line py-2 text-sm"><span className="text-muted">{h.s}</span><b className="text-gold">{h.sum}</b></motion.div>
           ))}</AnimatePresence></div>
       </div>

@@ -1,9 +1,11 @@
 "use client";
-import { news } from "@/lib/data";
+import { news as mock } from "@/lib/data";
+import { useLive, fetchNews } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { PageHead, Reveal } from "@/components/ui";
 export default function News() {
   const { t, L } = useI18n();
+  const { data: news } = useLive(fetchNews, mock);
   return (
     <>
       <PageHead title={t("nav.news")} />

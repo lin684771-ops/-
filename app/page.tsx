@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { news, funds } from "@/lib/data";
-import { useGames } from "@/lib/api";
+import { news as mockNews, funds as mockFunds } from "@/lib/data";
+import { useGames, useLive, fetchNews, fetchFunds } from "@/lib/api";
 import { GameCard, Reveal } from "@/components/ui";
 
 const words = ["卡坦島", "Codenames", "劇本殺", "TRPG", "Wingspan", "Larp", "瘟疫危機", "Dixit"];
@@ -11,6 +11,8 @@ const words = ["卡坦島", "Codenames", "劇本殺", "TRPG", "Wingspan", "Larp"
 export default function Home() {
   const { t, L } = useI18n();
   const { games } = useGames();
+  const { data: news } = useLive(fetchNews, mockNews);
+  const { data: funds } = useLive(fetchFunds, mockFunds);
   return (
     <>
       <section className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-12 pt-6 sm:px-5">
