@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { navGroups } from "@/lib/nav";
-import { Meeple } from "./art";
+import { usePathname } from "next/navigation";
+import { Meeple, Flower, Hourglass } from "./art";
 import SearchPalette from "./SearchPalette";
 
 export default function Nav() {
@@ -12,6 +13,9 @@ export default function Nav() {
   const [search, setSearch] = useState(false);
   const [menu, setMenu] = useState(false);
   const [light, setLight] = useState(false);
+  const path = usePathname();
+  const current = navGroups.find((g) => g.items.some((i) => path.startsWith(i.href)));
+  const catColors = ["#F28C38", "#3FA7A0", "#6C8CF0", "#E8708A", "#F2C14E"];
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); } if (e.key === "Escape") setMenu(false); };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
@@ -42,17 +46,31 @@ export default function Nav() {
         {menu && (
           <motion.div initial={{ clipPath: "circle(0% at 95% 4%)" }} animate={{ clipPath: "circle(150% at 95% 4%)" }} exit={{ clipPath: "circle(0% at 95% 4%)" }} transition={{ duration: .6, ease: [.7, 0, .2, 1] }}
             className="fixed inset-0 z-[65] overflow-y-auto bg-bg pt-20">
-            <div className="mx-auto grid max-w-7xl gap-x-10 px-4 pb-24 sm:px-5 md:grid-cols-2">
-              {navGroups.map((g, gi) => (
-                <motion.section key={g.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .25 + gi * .06 }} className="border-t border-line py-5">
-                  <div className="flex items-baseline gap-3"><span className="text-sm text-gold">{g.id}</span><h2 className="display text-4xl font-bold sm:text-5xl">{L(g.title)}</h2></div>
-                  <p className="mb-3 mt-1 text-sm text-muted">{L(g.blurb)}</p>
-                  <ul>{g.items.map((it) => (
-                    <li key={it.href}><Link href={it.href} onClick={() => setMenu(false)} className="group flex items-center justify-between border-b border-line/50 py-3 text-lg transition-all hover:pl-3 hover:text-gold">{L(it.label)}<span className="translate-x-[-8px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span></Link></li>
-                  ))}</ul>
-                </motion.section>
-              ))}
-              <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold mt-6 justify-center sm:hidden">{t("nav.login")}</Link>
+            <div className="mx-auto max-w-3xl px-4 pb-28 sm:px-5">
+              <p className="mb-6 text-center text-sm text-muted">{lang === "zh" ? "桌遊世界地圖・點一個島嶼出發" : "Tabletop world map · pick an island"}</p>
+              <div className="relative">
+                <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+                  <motion.path d="M25 10 C 25 18, 75 14, 75 30 S 25 34, 25 50 S 75 54, 75 70 S 25 74, 25 90" fill="none" stroke="#F2C14E" strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any} transition={{ duration: 1.4, delay: .3 }} />
+                </svg>
+                <div className="relative flex flex-col gap-5">
+                  {navGroups.map((g, gi) => {
+                    const here = g.id === current?.id; const col = catColors[gi];
+                    return (
+                      <motion.section key={g.id} initial={{ opacity: 0, y: 40, scale: .92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: .25 + gi * .09, type: "spring", stiffness: 180, damping: 18 }}
+                        className={`card relative w-[86%] p-4 sm:w-[78%] sm:p-5 ${gi % 2 ? "ml-auto" : ""}`} style={{ borderColor: col, background: `${col}1f` }}>
+                        {here && <div className="absolute -top-6 right-4"><Meeple size={40} color="#F28C38" /></div>}
+                        <div className="flex items-baseline gap-3"><span className="display text-sm" style={{ color: col }}>{g.id}</span><h2 className="display text-3xl font-bold sm:text-4xl">{L(g.title)}</h2></div>
+                        <p className="mb-3 mt-0.5 text-sm text-muted">{L(g.blurb)}</p>
+                        <div className="flex flex-wrap gap-2">{g.items.map((it) => (
+                          <Link key={it.href} href={it.href} onClick={() => setMenu(false)} className={`chip !px-3 !py-1.5 !text-sm ${path.startsWith(it.href) ? "on" : ""}`}>{L(it.label)}</Link>
+                        ))}</div>
+                      </motion.section>
+                    );
+                  })}
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .9 }} className="flex items-center justify-center gap-3 pt-2 text-sm text-muted"><Flower size={22} /><Hourglass size={18} /><Flower size={22} color="#F6E9D2" /></motion.div>
+                </div>
+              </div>
+              <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold mt-8 w-full justify-center sm:hidden">{t("nav.login")}</Link>
             </div>
           </motion.div>
         )}
