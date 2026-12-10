@@ -35,7 +35,7 @@ export function GameCard({ g }: { g: Game }) {
   return (
     <Tilt>
       <Link href={`/games/${g.id}`} className="card glow-border group block overflow-hidden">
-        <div className="relative grid h-36 place-items-center text-6xl sm:h-44 sm:text-7xl transition-transform duration-500 group-hover:scale-105" style={{ background: `linear-gradient(135deg, ${g.color}, #0B0912)` }}>
+        <div className="relative grid h-36 place-items-center text-6xl sm:h-44 sm:text-7xl transition-transform duration-500 group-hover:scale-105" style={{ background: `linear-gradient(135deg, ${g.color}, #0B1426)` }}>
           <span className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-125">{g.emoji}</span>
           <span className="absolute right-3 top-3 rounded-full bg-ink/70 px-3 py-1 text-sm text-gold">★ {g.rating}</span>
         </div>
@@ -58,7 +58,7 @@ export function Radar({ stats, labels }: { stats: number[]; labels: string[] }) 
     <svg viewBox="0 0 220 220" className="w-full max-w-xs">
       {[1, 2, 3, 4, 5].map((l) => <polygon key={l} points={stats.map((_, i) => pt(i, l).join(",")).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15" />)}
       {stats.map((_, i) => <line key={i} x1={c} y1={c} x2={pt(i, 5)[0]} y2={pt(i, 5)[1]} stroke="currentColor" strokeOpacity=".15" />)}
-      <motion.polygon points={poly} fill="#E0A93B" fillOpacity=".35" stroke="#E0A93B" strokeWidth="2" initial={{ scale: 0, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .9, ease: [.2, .8, .2, 1] }} style={{ transformOrigin: "110px 110px" }} />
+      <motion.polygon points={poly} fill="#F2C14E" fillOpacity=".35" stroke="#F2C14E" strokeWidth="2" initial={{ scale: 0, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .9, ease: [.2, .8, .2, 1] }} style={{ transformOrigin: "110px 110px" }} />
       {labels.map((l, i) => { const [x, y] = pt(i, 6.3); return <text key={l} x={x} y={y} fontSize="10" textAnchor="middle" dominantBaseline="middle" fill="currentColor">{l}</text>; })}
     </svg>
   );

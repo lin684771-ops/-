@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
-const items: [string, string, string, string][] = [["/", "🏠", "首頁", "Home"], ["/games", "🎲", "桌遊", "Games"], ["/forum", "💬", "社區", "Forum"], ["/groups", "🤝", "揪團", "Meetups"], ["/dice", "🧰", "工具", "Tools"]];
+const items: [string, string, string, string][] = [["/", "🏠", "起點", "Start"], ["/games", "🎲", "桌遊", "Games"], ["/forum", "💬", "社區", "Forum"], ["/groups", "🤝", "揪團", "Meetups"], ["/dice", "🧰", "工具", "Tools"]];
 export default function BottomBar() {
   const p = usePathname(); const { lang } = useI18n();
   return (

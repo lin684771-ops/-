@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { PageHead } from "@/components/ui";
 import ToolTabs from "@/components/ToolTabs";
 
-const colors = ["#8B5CF6", "#E0A93B", "#5B8DEF", "#2FA39A", "#E56B9B", "#B24BF3"];
+const colors = ["#6C8CF0", "#F2C14E", "#5B8DEF", "#2FA39A", "#E56B9B", "#9B7BE8"];
 export default function Score() {
   const { t } = useI18n();
   const [ps, setPs] = useState([{ n: "阿凱", s: 12 }, { n: "Momo", s: 8 }, { n: "小熊", s: 5 }]);

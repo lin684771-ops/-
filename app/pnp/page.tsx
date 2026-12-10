@@ -16,7 +16,7 @@ export default function Pnp() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((d, i) => (
             <Reveal key={d.id} delay={i * .06}><Tilt><div className="card glow-border overflow-hidden">
-              <div className="grid h-36 place-items-center text-6xl" style={{ background: `linear-gradient(135deg, ${d.color}, #0B0912)` }}>{d.emoji}</div>
+              <div className="grid h-36 place-items-center text-6xl" style={{ background: `linear-gradient(135deg, ${d.color}, #0B1426)` }}>{d.emoji}</div>
               <div className="p-4"><h3 className="display text-xl font-bold">{L(d.title)}</h3>
                 <p className="mt-1 text-sm text-muted">{L(d.kind)} · by {d.author} · {lang === "zh" ? "製作難度" : "Difficulty"} {"●".repeat(d.difficulty)}{"○".repeat(5 - d.difficulty)}</p>
                 <div className="mt-2 flex flex-wrap gap-1">{d.tags.map((t: string) => <span key={t} className="chip">{t}</span>)}</div>

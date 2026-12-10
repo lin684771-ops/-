@@ -26,7 +26,7 @@ export default function Venues() {
         <div className="grid gap-5 sm:grid-cols-2">
           {list.map((v, i) => (
             <Reveal key={v.id} delay={i * .05}><Tilt><div className="card glow-border flex gap-4 p-4 sm:p-5">
-              <div className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl text-4xl" style={{ background: `linear-gradient(135deg, ${v.color}, #0B0912)` }}>{v.emoji}</div>
+              <div className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl text-4xl" style={{ background: `linear-gradient(135deg, ${v.color}, #0B1426)` }}>{v.emoji}</div>
               <div className="min-w-0 flex-1">
                 <h3 className="display text-xl font-bold">{L(v.name)}</h3>
                 <p className="text-sm text-muted">📍 {v.city} · {L(v.address)}</p>

@@ -20,7 +20,7 @@ const dict: Record<string, Bi> = {
   "nav.groups": { zh: "揪團", en: "Meetups" },
   "nav.tools": { zh: "工具", en: "Tools" },
   "nav.story": { zh: "劇本", en: "Stories" },
-  "nav.login": { zh: "登入", en: "Sign in" },
+  "nav.login": { zh: "入場", en: "Enter" },
   search: { zh: "搜尋桌遊、留言、貼文…", en: "Search games, comments, posts…" },
   "hero.a": { zh: "揪人，", en: "Gather," },
   "hero.b": { zh: "開桌。", en: "Roll." },

@@ -19,7 +19,7 @@ export default function Story() {
         <div key={tab} className="grid gap-6 md:grid-cols-3">
           {stories[tab].map((s: any, i: number) => (
             <Reveal key={s.id} delay={i * .08}><Tilt><div className="card glow-border overflow-hidden">
-              <div className="grid h-52 place-items-center text-8xl" style={{ background: `linear-gradient(135deg, ${s.color}, #0B0912)` }}>{s.emoji}</div>
+              <div className="grid h-52 place-items-center text-8xl" style={{ background: `linear-gradient(135deg, ${s.color}, #0B1426)` }}>{s.emoji}</div>
               <div className="p-5"><h3 className="display text-2xl font-bold">{L(s.title)}</h3><p className="mt-1 text-sm text-muted">{L(s.meta)}</p></div>
             </div></Tilt></Reveal>
           ))}

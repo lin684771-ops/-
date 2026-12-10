@@ -5,6 +5,7 @@ import { releases as mockR, funds as mockF } from "@/lib/data";
 import { useLive, fetchReleases, fetchFunds } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { PageHead, Reveal } from "@/components/ui";
+import { Hourglass } from "@/components/art";
 
 export default function New() {
   const { L, lang, t } = useI18n();
@@ -18,9 +19,9 @@ export default function New() {
         <section><h2 className="display mb-5 text-3xl font-bold">🆕 {lang === "zh" ? "即將發售" : "Coming soon"}</h2>
           <div className="space-y-3">{rel.map((r, i) => (
             <Reveal key={r.id} delay={i * .06}><div className="card flex flex-wrap items-center gap-4 p-4">
-              <div className="grid h-16 w-16 place-items-center rounded-2xl text-3xl" style={{ background: `linear-gradient(135deg, ${r.color}, #0B0912)` }}>{r.emoji}</div>
+              <div className="grid h-16 w-16 place-items-center rounded-2xl text-3xl" style={{ background: `linear-gradient(135deg, ${r.color}, #0B1426)` }}>{r.emoji}</div>
               <div className="min-w-[180px] flex-1"><h3 className="display text-xl font-bold">{L(r.name)}</h3><p className="text-sm text-muted">{L(r.blurb)}</p><p className="mt-1 text-xs text-muted">{r.publisher}</p></div>
-              <div className="text-right"><div className="display text-3xl font-bold text-gold">{days(r.date)}</div><div className="text-xs text-muted">{lang === "zh" ? "天後發售" : "days to go"}</div></div>
+              <div className="flex flex-col items-end"><Hourglass size={22} /><div className="display text-3xl font-bold text-gold">{days(r.date)}</div><div className="text-xs text-muted">{lang === "zh" ? "天後發售" : "days to go"}</div></div>
             </div></Reveal>))}</div></section>
         <section><div className="mb-5 flex items-end justify-between"><h2 className="display text-3xl font-bold">🔥 {t("nav.fund")}</h2><Link href="/crowdfunding" className="underline">{t("more")}</Link></div>
           <div className="grid gap-4 md:grid-cols-3">{funds.map((f, i) => { const p = Math.round((f.raised / f.goal) * 100); return (

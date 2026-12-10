@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        felt: "#2A1B4A", dice: "#8B5CF6", cream: "#EDE6F5", gold: "#E0A93B", ink: "#0B0912",
+        felt: "#1B3A5C", dice: "#F28C38", cream: "#F6E9D2", gold: "#F2C14E", ink: "#0B1426",
         bg: "var(--bg)", fg: "var(--fg)", card: "var(--card)", muted: "var(--muted)", line: "var(--line)",
       },
-      fontFamily: { display: ["'Space Grotesk'", "'Noto Sans TC'", "sans-serif"], sans: ["'Noto Sans TC'", "sans-serif"] },
+      fontFamily: { display: ["'Fredoka'", "'Noto Sans TC'", "sans-serif"], sans: ["'Noto Sans TC'", "sans-serif"] },
     },
   },
   plugins: [],

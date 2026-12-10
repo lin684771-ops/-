@@ -79,8 +79,8 @@ insert into tags values ('策略'),('家庭'),('派對'),('合作'),('推理'),(
 insert into games(id,name_zh,name_en,desc_zh,desc_en,emoji,color,players,play_time,stat_difficulty,stat_strategy,stat_luck,stat_interaction,stat_replay) values
 ('catan','卡坦島','Catan','收集資源、交易、建設村莊與道路，成為卡坦島的霸主。','Collect, trade and build settlements to rule the island.','🌾','#D7863D','3-4',90,3,4,3,5,5),
 ('pandemic','瘟疫危機','Pandemic','全員合作對抗全球疫情，在爆發前找出解藥。','Work together to cure diseases before the world falls.','🧪','#2FA39A','2-4',45,3,4,2,4,4),
-('codenames','密碼領域','Codenames','用一個詞暗示隊友找出所有己方特務。','Give one-word clues to find your agents.','🕵️','#8B5CF6','4-8',20,1,2,2,5,5),
+('codenames','密碼領域','Codenames','用一個詞暗示隊友找出所有己方特務。','Give one-word clues to find your agents.','🕵️','#6C8CF0','4-8',20,1,2,2,5,5),
 ('wingspan','展翅翱翔','Wingspan','打造鳥類保護區，收集卡牌與食物，組出引擎。','Build an aviary and chain card engines.','🦉','#5B8DEF','1-5',60,3,4,2,2,4),
-('gloomhaven','幽港迷城','Gloomhaven','史詩級戰役，角色會成長，選擇會改變世界。','Epic campaign where choices reshape the world.','⚔️','#B24BF3','1-4',120,5,5,2,3,5),
+('gloomhaven','幽港迷城','Gloomhaven','史詩級戰役，角色會成長，選擇會改變世界。','Epic campaign where choices reshape the world.','⚔️','#9B7BE8','1-4',120,5,5,2,3,5),
 ('dixit','妙語說書人','Dixit','用畫面說故事，讓部分人猜中就是成功。','Tell stories with art; be clear but not too clear.','🎨','#E56B9B','3-6',30,1,1,3,5,4);
 insert into game_tags values ('catan','策略'),('catan','家庭'),('pandemic','合作'),('pandemic','策略'),('codenames','派對'),('codenames','推理'),('codenames','輕度'),('wingspan','卡牌'),('wingspan','策略'),('wingspan','家庭'),('gloomhaven','重度'),('gloomhaven','合作'),('gloomhaven','策略'),('dixit','派對'),('dixit','家庭'),('dixit','輕度');

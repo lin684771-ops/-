@@ -21,7 +21,7 @@ export default function Directory() {
         <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence>{list.map((x) => (
             <motion.div layout key={x.id + x.kind} initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="card glow-border flex gap-4 p-4">
-              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-3xl" style={{ background: `linear-gradient(135deg, ${x.color}, #0B0912)` }}>{x.emoji}</div>
+              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-3xl" style={{ background: `linear-gradient(135deg, ${x.color}, #0B1426)` }}>{x.emoji}</div>
               <div className="min-w-0"><div className="flex items-center gap-2"><h3 className="display truncate text-lg font-bold">{L(x.name)}</h3><span className="chip !px-2 !py-0 text-[11px]">{kinds.find((k) => k[0] === x.kind)?.[lang === "zh" ? 1 : 2]}</span></div>
                 <p className="mt-1 text-sm text-muted">{L(x.bio)}</p>
                 <div className="mt-2 flex flex-wrap gap-1"><span className="chip">📍 {x.city}</span>{x.tags.map((t: string) => <span key={t} className="chip">{t}</span>)}</div></div>

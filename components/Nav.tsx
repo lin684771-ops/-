@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { navGroups } from "@/lib/nav";
+import { Meeple } from "./art";
 import SearchPalette from "./SearchPalette";
 
 export default function Nav() {
@@ -22,7 +23,7 @@ export default function Nav() {
       <header className="fixed inset-x-0 top-0 z-[70] h-16 border-b border-line bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-7xl items-center gap-2 px-4 sm:px-5">
           <Link href="/" onClick={() => setMenu(false)} className="display flex items-center gap-2 whitespace-nowrap text-lg font-bold sm:text-xl">
-            <motion.span whileHover={{ rotate: 180 }} className="grid h-9 w-9 place-items-center rounded-lg bg-dice text-white">⚅</motion.span>{t("brand")}
+            <motion.span whileHover={{ rotate: [0, -12, 12, 0], y: -3 }} className="grid h-9 w-9 place-items-center"><Meeple size={34} /></motion.span>{t("brand")}
           </Link>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <button onClick={() => setSearch(true)} className="flex h-10 items-center gap-2 rounded-full border border-line px-3 text-sm text-muted hover:border-gold" aria-label="search">🔍<span className="hidden md:inline">{t("search").slice(0, 8)}…</span><kbd className="hidden rounded bg-line px-1.5 text-xs md:inline">⌘K</kbd></button>
@@ -31,7 +32,7 @@ export default function Nav() {
             <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold !py-2 text-sm whitespace-nowrap max-sm:!hidden">{t("nav.login")}</Link>
             <button onClick={() => setMenu(!menu)} className="flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-bold text-bg" aria-expanded={menu}>
               <span className="relative block h-3 w-5"><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 rotate-45" : "top-0"}`} /><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 -rotate-45" : "top-3"}`} /></span>
-              <span className="hidden sm:inline">{menu ? (lang === "zh" ? "關閉" : "Close") : (lang === "zh" ? "選單" : "Menu")}</span>
+              <span className="hidden sm:inline">{menu ? (lang === "zh" ? "收起" : "Close") : (lang === "zh" ? "地圖" : "Map")}</span>
             </button>
           </div>
         </div>

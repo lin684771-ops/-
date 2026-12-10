@@ -36,7 +36,7 @@ export default function SearchPalette({ open, onClose }: { open: boolean; onClos
               {q && results.length === 0 && <p className="p-6 text-muted">—</p>}
               {results.map((r, i) => (
                 <motion.button key={i} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * .03 }}
-                  onClick={() => { router.push(r.href); onClose(); }} className="flex w-full items-center gap-3 px-6 py-3 text-left hover:bg-[#2A1B4A]">
+                  onClick={() => { router.push(r.href); onClose(); }} className="flex w-full items-center gap-3 px-6 py-3 text-left hover:bg-[#1B3A5C]">
                   <span>{r.k}</span><span className="flex-1 truncate"><b>{r.label}</b><span className="ml-2 text-sm text-muted">{r.sub}</span></span>
                   <span className="chip">{r.type}</span>
                 </motion.button>

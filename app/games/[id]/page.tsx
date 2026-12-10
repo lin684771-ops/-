@@ -8,6 +8,7 @@ import { useGames, fetchComments, postComment, toggleLike, rateGame, Cmt } from 
 import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { Radar, Reveal } from "@/components/ui";
+import { Meeple } from "@/components/art";
 
 export default function Detail() {
   const { id } = useParams<{ id: string }>();
@@ -29,7 +30,7 @@ export default function Detail() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-5">
       <div className="grid items-center gap-8 md:grid-cols-2">
-        <motion.div initial={{ opacity: 0, scale: .9, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} className="grid aspect-[16/10] place-items-center rounded-[2rem] md:aspect-square text-[7rem] sm:text-[10rem]" style={{ background: `linear-gradient(135deg, ${g.color}, #0B0912)` }}>{g.emoji}</motion.div>
+        <motion.div initial={{ opacity: 0, scale: .9, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} className="grid aspect-[16/10] place-items-center rounded-[2rem] md:aspect-square text-[7rem] sm:text-[10rem]" style={{ background: `linear-gradient(135deg, ${g.color}, #0B1426)` }}>{g.emoji}</motion.div>
         <div>
           <div className="flex flex-wrap gap-2">{g.tags.map((x) => <span key={x} className="chip">#{x}</span>)}</div>
           <h1 className="display mt-3 text-4xl font-bold sm:text-6xl md:text-8xl">{L(g.name)}</h1>
@@ -43,7 +44,7 @@ export default function Detail() {
         <div className="card flex justify-center p-5 sm:p-8"><Radar stats={vals} labels={labels} /></div>
         <div className="card p-5 sm:p-8">
           <h2 className="display mb-4 text-3xl font-bold">{t("rate")}</h2>
-          <div className="flex gap-2 text-4xl">{[1, 2, 3, 4, 5].map((s) => <motion.button key={s} whileHover={{ scale: 1.3, rotate: 15 }} whileTap={{ scale: .8 }} onClick={() => { setMy(s); if (supabaseReady) rateGame(g.id, s); }} className={s <= my ? "text-gold" : "text-line"}>★</motion.button>)}</div>
+          <div className="flex gap-2 text-4xl">{[1, 2, 3, 4, 5].map((s) => <motion.button key={s} whileHover={{ scale: 1.3, rotate: 15 }} whileTap={{ scale: .8 }} onClick={() => { setMy(s); if (supabaseReady) rateGame(g.id, s); }} aria-label={`rate ${s}`}><Meeple size={40} face={s <= my} color={s <= my ? "#F2C14E" : "rgba(143,166,201,.3)"} /></motion.button>)}</div>
           <div className="mt-6 space-y-3">{labels.map((l, i) => (
             <div key={l}><div className="mb-1 flex justify-between text-sm"><span>{l}</span><span>{vals[i]}/5</span></div>
               <div className="h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-gold" initial={{ width: 0 }} whileInView={{ width: `${vals[i] * 20}%` }} viewport={{ once: true }} transition={{ duration: 1 }} /></div></div>
