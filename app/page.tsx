@@ -2,17 +2,15 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { news as mockNews, funds as mockFunds } from "@/lib/data";
-import { useGames, useLive, fetchNews, fetchFunds } from "@/lib/api";
+import { useGames } from "@/lib/api";
+import { navGroups } from "@/lib/nav";
 import { GameCard, Reveal } from "@/components/ui";
 
 const words = ["卡坦島", "Codenames", "劇本殺", "TRPG", "Wingspan", "Larp", "瘟疫危機", "Dixit"];
 
 export default function Home() {
-  const { t, L } = useI18n();
+  const { t, L, lang } = useI18n();
   const { games } = useGames();
-  const { data: news } = useLive(fetchNews, mockNews);
-  const { data: funds } = useLive(fetchFunds, mockFunds);
   return (
     <>
       <section className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-12 pt-6 sm:px-5">
@@ -44,39 +42,22 @@ export default function Home() {
 
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-20">
         <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">{t("hot")}</h2><Link href="/games" className="underline">{t("more")}</Link></div></Reveal>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{games.slice(0, 6).map((g, i) => <Reveal key={g.id} delay={i * .06}><GameCard g={g} /></Reveal>)}</div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{games.slice(0, 3).map((g, i) => <Reveal key={g.id} delay={i * .06}><GameCard g={g} /></Reveal>)}</div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-24">
-        <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">{t("latest")}</h2><Link href="/news" className="underline">{t("more")}</Link></div></Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
-          {news.map((n, i) => (
-            <Reveal key={n.id} delay={i * .06}>
-              <Link href="/news" className="card group flex items-center gap-5 p-5 transition-transform hover:-translate-y-1">
-                <div className="h-16 w-16 shrink-0 rounded-xl" style={{ background: n.color }} />
-                <div className="flex-1"><span className="chip">{n.tag}</span><h3 className="mt-1 font-bold">{L(n.title)}</h3></div>
-                <span className="text-muted">{n.date}</span>
+      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-5 sm:pt-28">
+        <Reveal><div className="mb-6 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">Index</h2><span className="text-sm text-muted">{lang === "zh" ? "全站分類" : "All sections"}</span></div></Reveal>
+        <div className="border-t border-line">
+          {navGroups.map((g, i) => (
+            <Reveal key={g.id} delay={i * .04}>
+              <Link href={g.items[0].href} className="group flex items-center gap-4 border-b border-line py-5 transition-all hover:bg-card hover:px-4 sm:gap-8">
+                <span className="w-8 text-sm text-gold">{g.id}</span>
+                <span className="display flex-1 text-3xl font-bold transition-transform group-hover:translate-x-2 sm:text-5xl">{L(g.title)}</span>
+                <span className="hidden max-w-xs text-sm text-muted md:block">{L(g.blurb)}</span>
+                <span className="text-2xl transition-transform group-hover:translate-x-1 group-hover:text-gold">↗</span>
               </Link>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-24">
-        <Reveal><h2 className="display mb-8 text-5xl font-bold">🔥 {t("nav.fund")}</h2></Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {funds.map((f, i) => {
-            const p = Math.min(100, Math.round((f.raised / f.goal) * 100));
-            return (
-              <Reveal key={f.id} delay={i * .08}>
-                <Link href="/crowdfunding" className="card block p-5">
-                  <div className="text-5xl">{f.emoji}</div><h3 className="mt-2 text-xl font-bold">{L(f.name)}</h3>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-gold" initial={{ width: 0 }} whileInView={{ width: `${p}%` }} viewport={{ once: true }} transition={{ duration: 1.2 }} /></div>
-                  <div className="mt-2 text-sm text-muted">{p}% · {f.days} {t("daysLeft")}</div>
-                </Link>
-              </Reveal>
-            );
-          })}
         </div>
       </section>
     </>
