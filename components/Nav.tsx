@@ -7,8 +7,9 @@ import SearchPalette from "./SearchPalette";
 
 const links = [
   ["/games", "nav.games"], ["/news", "nav.news"], ["/learn", "nav.learn"], ["/forum", "nav.forum"],
-  ["/crowdfunding", "nav.fund"], ["/groups", "nav.groups"], ["/story", "nav.story"], ["/dice", "nav.tools"],
+  ["/new", "nav.new"], ["/groups", "nav.groups"], ["/story", "nav.story"], ["/dice", "nav.tools"],
 ];
+const more = [["/venues", "nav.venues"], ["/directory", "nav.dir"], ["/pnp", "nav.pnp"], ["/crowdfunding", "nav.fund"]];
 
 export default function Nav() {
   const { t, lang, setLang } = useI18n();
@@ -34,6 +35,12 @@ export default function Nav() {
                 {t(k)}<span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-gold transition-transform group-hover:scale-x-100" />
               </Link>
             ))}
+            <div className="group relative">
+              <button className="py-1">{t("nav.more")} ▾</button>
+              <div className="invisible absolute left-0 top-full w-40 translate-y-2 rounded-xl border border-line bg-bg p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                {more.map(([h, k]) => <Link key={h} href={h} className="block rounded-lg px-3 py-2 hover:bg-line">{t(k)}</Link>)}
+              </div>
+            </div>
           </nav>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <button onClick={() => setOpen(true)} className="hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted hover:border-gold md:flex">
@@ -50,7 +57,7 @@ export default function Nav() {
           {menu && (
             <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden lg:hidden">
               <div className="grid grid-cols-2 gap-3 px-5 pb-5">
-                {links.map(([h, k]) => <Link key={h} href={h} onClick={() => setMenu(false)} className="card px-4 py-3">{t(k)}</Link>)}
+                {[...links, ...more].map(([h, k]) => <Link key={h} href={h} onClick={() => setMenu(false)} className="card px-4 py-3">{t(k)}</Link>)}
                 <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold justify-center">{t("nav.login")}</Link>
               </div>
             </motion.div>

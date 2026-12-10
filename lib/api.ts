@@ -101,3 +101,44 @@ export function subscribeRolls(cb: () => void) {
   const ch = supabase.channel("dice-lobby").on("postgres_changes", { event: "INSERT", schema: "public", table: "dice_rolls", filter: "room=eq.lobby" }, cb).subscribe();
   return () => { supabase.removeChannel(ch); };
 }
+
+// ---------- venues ----------
+export const fetchVenues = async () => {
+  const [v, r] = await Promise.all([supabase.from("venues").select("*"), supabase.from("venue_rating").select("*")]);
+  if (v.error || !v.data?.length) return null;
+  return v.data.map((x) => { const rt = (r.data ?? []).find((y) => y.venue_id === x.id); return { id: x.id as number, name: bi(x.name), city: x.city as string, address: bi(x.address ?? ""), tags: (x.tags ?? []) as string[], emoji: x.emoji as string, color: x.color as string, rating: Number(rt?.rating ?? 0), votes: Number(rt?.votes ?? 0) }; });
+};
+export async function reviewVenue(venueId: number, stars: number) { const u = await needLogin(); if (!u) return; await supabase.from("venue_reviews").upsert({ venue_id: venueId, user_id: u.id, stars }); }
+
+// ---------- listings ----------
+export const fetchListings = async () => {
+  const r = await supabase.from("listings").select("*");
+  if (r.error || !r.data?.length) return null;
+  return r.data.map((x) => ({ id: x.id as number, kind: x.kind as string, name: bi(x.name_zh, x.name_en), city: (x.city ?? "") as string, tags: (x.tags ?? []) as string[], bio: bi(x.bio_zh ?? "", x.bio_en), emoji: x.emoji as string, color: x.color as string }));
+};
+
+// ---------- PnP / releases ----------
+export const fetchPnp = async () => {
+  const r = await supabase.from("pnp_designs").select("*, profiles(name)").order("created_at", { ascending: false });
+  if (r.error || !r.data?.length) return null;
+  return r.data.map((x: any) => ({ id: x.id as number, title: bi(x.title_zh, x.title_en), game: x.game_id as string, kind: bi(x.kind ?? ""), difficulty: x.difficulty as number, tags: (x.tags ?? []) as string[], emoji: x.emoji as string, color: x.color as string, author: (x.profiles?.name as string) ?? "—" }));
+};
+export const fetchReleases = async () => {
+  const r = await supabase.from("releases").select("*").order("release_date");
+  if (r.error || !r.data?.length) return null;
+  return r.data.map((x) => ({ id: x.id as number, name: bi(x.name_zh, x.name_en), emoji: x.emoji as string, color: x.color as string, date: x.release_date as string, publisher: (x.publisher ?? "") as string, blurb: bi(x.blurb_zh ?? "", x.blurb_en) }));
+};
+
+// ---------- community ----------
+export type Thread = { id: number; board: string; title: string; user: string; replies: number; likes: number };
+export const fetchThreads = async (): Promise<Thread[] | null> => {
+  const r = await supabase.from("posts_ranked").select("*").order("created_at", { ascending: false });
+  if (r.error || !r.data?.length) return null;
+  return r.data.map((x) => ({ id: x.id, board: x.board ?? "", title: x.title, user: x.user_name ?? "?", replies: Number(x.replies), likes: Number(x.likes) }));
+};
+export const fetchReplies = async (postId: number) => {
+  const r = await supabase.from("post_replies").select("id,body,profiles(name)").eq("post_id", postId).order("id");
+  return r.error ? null : r.data.map((x: any) => ({ id: x.id as number, user: (x.profiles?.name as string) ?? "?", text: x.body as string }));
+};
+export async function postReply(postId: number, body: string) { if (!(await needLogin())) return false; return !(await supabase.from("post_replies").insert({ post_id: postId, body })).error; }
+export async function likePost(postId: number) { const u = await needLogin(); if (!u) return; const d = await supabase.from("post_likes").delete().match({ post_id: postId, user_id: u.id }).select(); if (!d.data?.length) await supabase.from("post_likes").insert({ post_id: postId }); }

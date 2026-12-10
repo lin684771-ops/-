@@ -7,6 +7,11 @@ export type Bi = { zh: string; en: string };
 const dict: Record<string, Bi> = {
   brand: { zh: "揪式桌遊", en: "JieShi Games" },
   "nav.home": { zh: "首頁", en: "Home" },
+  "nav.new": { zh: "新作", en: "New" },
+  "nav.more": { zh: "更多", en: "More" },
+  "nav.venues": { zh: "桌遊店", en: "Stores" },
+  "nav.dir": { zh: "人與作品", en: "Directory" },
+  "nav.pnp": { zh: "PnP 設計", en: "PnP Lab" },
   "nav.games": { zh: "桌遊", en: "Games" },
   "nav.news": { zh: "新聞", en: "News" },
   "nav.learn": { zh: "教學", en: "Learn" },

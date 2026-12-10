@@ -92,3 +92,38 @@ export const stories = {
     { id: 2, title: b("霓虹夜行者", "Neon Nightwalker"), meta: b("by Kira・自製系統", "by Kira · homebrew"), emoji: "🌃", color: "#B24BF3" },
   ],
 };
+
+export const venues = [
+  { id: 1, name: b("骰子森林桌遊店", "Dice Forest"), city: "台北", address: b("信義區松高路 12 號", "12 Songgao Rd, Xinyi"), tags: ["策略", "家庭", "可包場"], emoji: "🌲", color: "#2FA39A", rating: 4.6, votes: 128 },
+  { id: 2, name: b("夜貓劇本殺館", "Night Cat Mystery"), city: "台北", address: b("中山區林森北路 88 號", "88 Linsen N Rd, Zhongshan"), tags: ["劇本殺", "推理"], emoji: "🐈‍⬛", color: "#8B5CF6", rating: 4.4, votes: 86 },
+  { id: 3, name: b("龍巢冒險者酒館", "Dragon's Den Tavern"), city: "台中", address: b("西區公益路 200 號", "200 Gongyi Rd, West"), tags: ["TRPG", "奇幻"], emoji: "🐲", color: "#B24BF3", rating: 4.8, votes: 64 },
+  { id: 4, name: b("小熊桌遊咖啡", "Little Bear Café"), city: "高雄", address: b("前鎮區中山三路 5 號", "5 Zhongshan 3rd Rd, Qianzhen"), tags: ["親子", "輕度"], emoji: "🧸", color: "#E0A93B", rating: 4.2, votes: 41 },
+];
+
+export type Listing = { id: number; kind: string; name: Bi; city: string; tags: string[]; bio: Bi; emoji: string; color: string };
+const L = (id: number, kind: string, zh: string, en: string, city: string, tags: string[], bz: string, be: string, emoji: string, color: string): Listing => ({ id, kind, name: b(zh, en), city, tags, bio: b(bz, be), emoji, color });
+export const listings: Listing[] = [
+  L(1, "murder", "雨夜山莊", "Rainy Night Manor", "台北", ["硬核", "6人"], "經典本格推理，適合進階玩家。", "Classic whodunit for veterans.", "🌧️", "#5B8DEF"),
+  L(2, "murder", "戲班驚魂", "Opera Troupe Terror", "台北", ["情感", "7人"], "情感沉浸型劇本。", "Emotional immersive script.", "🎭", "#8B5CF6"),
+  L(3, "trpg", "失落神殿的回聲", "Echoes of the Lost Temple", "線上", ["5E", "奇幻"], "適合新手的 5E 冒險。", "Beginner-friendly 5E adventure.", "🗿", "#D7863D"),
+  L(4, "host", "阿凱", "Kai", "台北", ["劇本殺", "TRPG", "新手友善"], "三年主持經驗，擅長帶新手。", "3 years hosting; great with beginners.", "🎙️", "#E0A93B"),
+  L(5, "host", "Momo", "Momo", "台中", ["桌遊教學", "派對"], "桌遊教學與活動主持。", "Board game teaching and event hosting.", "🎤", "#E56B9B"),
+  L(6, "designer", "墨羽", "Moyu", "線上", ["TRPG", "卡牌"], "獨立桌遊設計師，作品《失落神殿》。", "Indie designer of Lost Temple.", "✒️", "#B24BF3"),
+  L(7, "designer", "Kira", "Kira", "台北", ["自製系統", "科幻"], "專注科幻 TRPG 規則設計。", "Sci-fi TRPG rules designer.", "🛰️", "#2FA39A"),
+  L(8, "studio", "星海工作室", "Starsea Studio", "台北", ["募資", "策略"], "《星海行商》發行團隊。", "Publisher of Star Traders.", "🚀", "#5B8DEF"),
+  L(9, "studio", "貓咪日常", "Cat Daily", "新北", ["親子", "輕度"], "主打可愛風親子桌遊。", "Cute family-friendly games.", "🐱", "#E56B9B"),
+];
+
+export const boards = ["全部", "新手討論", "規則問答", "自製遊戲", "二手交易", "揪團閒聊"];
+
+export const pnp = [
+  { id: 1, title: b("卡坦島：海盜擴充", "Catan: Pirates"), game: "catan", kind: b("擴充", "Expansion"), difficulty: 2, tags: ["擴充", "列印"], emoji: "🏴‍☠️", color: "#D7863D", author: "Moyu" },
+  { id: 2, title: b("密碼領域：自製詞庫", "Codenames: Custom Words"), game: "codenames", kind: b("詞庫", "Word pack"), difficulty: 1, tags: ["詞庫", "派對"], emoji: "📝", color: "#8B5CF6", author: "Kira" },
+  { id: 3, title: b("瘟疫危機：新角色卡", "Pandemic: New Roles"), game: "pandemic", kind: b("角色卡", "Role cards"), difficulty: 3, tags: ["角色", "合作"], emoji: "🧑‍⚕️", color: "#2FA39A", author: "阿凱" },
+];
+
+export const releases = [
+  { id: 1, name: b("星海行商 2", "Star Traders 2"), emoji: "🚀", color: "#5B8DEF", date: "2027-01-20", publisher: "星海工作室", blurb: b("太空貿易續作，新增派系與事件牌。", "Space trading sequel with factions and events.") },
+  { id: 2, name: b("貓咪咖啡廳", "Cat Café"), emoji: "🐱", color: "#E56B9B", date: "2027-02-09", publisher: "貓咪日常", blurb: b("經營可愛貓咪咖啡廳的輕度遊戲。", "A light cat-café management game.") },
+  { id: 3, name: b("龍脈", "Dragon Veins"), emoji: "🐉", color: "#8B5CF6", date: "2027-03-11", publisher: "獨立團隊", blurb: b("東方奇幻區域控制遊戲。", "Eastern fantasy area-control.") },
+];
