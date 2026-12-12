@@ -5,13 +5,23 @@ import { useGames } from "@/lib/api";
 import { GameCard, Reveal } from "@/components/ui";
 import Board from "@/components/Board";
 
+const quick: [string, string, string, string][] = [["/games", "找桌遊", "Find games", "#F28C38"], ["/groups", "找人揪團", "Join a meetup", "#E8708A"], ["/learn", "學規則", "Learn rules", "#3FA7A0"], ["/table", "桌面模式", "Table mode", "#6C8CF0"]];
+
 export default function Home() {
   const { t, lang } = useI18n();
   const { games } = useGames();
   return (
     <>
       <section className="px-4 pb-6 pt-4 sm:px-5">
-        <p className="mb-4 text-center text-sm text-muted">{lang === "zh" ? "你是一隻小小的 meeple，眼前是一整張巨大的桌遊世界。擲骰，開始走吧。" : "You are a tiny meeple on a giant tabletop. Roll the dice and start walking."}</p>
+        <div className="mx-auto mb-8 max-w-2xl">
+          <button onClick={() => window.dispatchEvent(new Event("open-search"))} className="card flex w-full items-center gap-3 px-5 py-4 text-left text-muted hover:border-gold">
+            <span className="text-xl">🔍</span><span className="flex-1">{t("search")}</span><kbd className="hidden rounded bg-line px-2 py-0.5 text-xs sm:inline">⌘K</kbd>
+          </button>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {quick.map(([h, zh, en, c]) => <Link key={h} href={h} className="chip !rounded-2xl !py-3 text-center !text-sm font-bold" style={{ borderColor: c }}>{lang === "zh" ? zh : en}</Link>)}
+          </div>
+        </div>
+        <p className="mb-4 text-center text-sm text-muted">{lang === "zh" ? "你是一隻小小的 meeple，眼前是一整張巨大的桌遊世界。或擲骰，走一趟看看。" : "Or roll the dice and wander."}</p>
         <Board />
       </section>
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-20">

@@ -12,5 +12,5 @@ export const navGroups: NavGroup[] = [
   { id: "04", title: b("劇本", "Stories"), blurb: b("Larp、劇本殺、TRPG", "Larp, murder mystery, TRPG"), items: [
     { href: "/story", label: b("劇本總覽", "All stories") } ] },
   { id: "05", title: b("工具", "Tools"), blurb: b("擲骰、計分、語音主持", "Dice, scoreboard, voice host"), items: [
-    { href: "/dice", label: b("線上擲骰", "Dice") }, { href: "/score", label: b("計分板", "Scoreboard") }, { href: "/voice", label: b("語音主持", "Voice host") } ] },
+    { href: "/table", label: b("桌面模式（主持人）", "Table mode (host)") }, { href: "/dice", label: b("線上擲骰", "Dice") }, { href: "/score", label: b("計分板", "Scoreboard") }, { href: "/voice", label: b("語音主持", "Voice host") } ] },
 ];

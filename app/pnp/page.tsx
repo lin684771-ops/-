@@ -3,14 +3,14 @@ import Link from "next/link";
 import { pnp as mock } from "@/lib/data";
 import { useLive, fetchPnp } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, Tilt } from "@/components/ui";
+import { PageHead, Reveal, Tilt, DataNote } from "@/components/ui";
 
 export default function Pnp() {
   const { L, lang } = useI18n();
-  const { data } = useLive<any[]>(fetchPnp, mock);
+  const { data, live, loading } = useLive<any[]>(fetchPnp, mock);
   return (
     <>
-      <PageHead title={lang === "zh" ? "PnP 擴充設計區" : "PnP Design Lab"} sub={lang === "zh" ? "下載列印、自製擴充、分享你的設計（Print & Play）" : "Download, print, and share your own expansions (Print & Play)"} />
+      <PageHead title={lang === "zh" ? "PnP 擴充設計區" : "PnP Design Lab"} sub={lang === "zh" ? "下載列印、自製擴充、分享你的設計（Print & Play）" : "Download, print, and share your own expansions (Print & Play)"} note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <div className="mb-6 rounded-2xl border border-dashed border-gold p-5 text-center"><b>✂️ {lang === "zh" ? "上傳你的設計" : "Upload your design"}</b><p className="mt-1 text-sm text-muted">{lang === "zh" ? "登入後開放上傳 PDF／圖片（建置中）" : "Uploads open after login (coming soon)"}</p></div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,16 +1,11 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { supabase, supabaseReady } from "./supabase/client";
 import { games as mock, Game } from "./data";
 
-type Row = Record<string, any>;
-export const toGame = (r: Row, tags: string[], rt?: Row): Game => ({
-  id: r.id, name: { zh: r.name_zh, en: r.name_en }, desc: { zh: r.desc_zh ?? "", en: r.desc_en ?? "" },
-  emoji: r.emoji ?? "🎲", color: r.color ?? "#8B5CF6", players: r.players ?? "", time: r.play_time ?? 0, tags,
-  stats: { difficulty: r.stat_difficulty ?? 3, strategy: r.stat_strategy ?? 3, luck: r.stat_luck ?? 3, interaction: r.stat_interaction ?? 3, replay: r.stat_replay ?? 3 },
-  rating: Number(rt?.rating ?? 0), votes: Number(rt?.votes ?? 0), buy: r.buy_url ?? "#", video: r.video_url ?? "#",
-});
-
+import { toGame, Row } from "./map";
+export { toGame };
 export async function fetchGames(): Promise<Game[] | null> {
   if (!supabaseReady) return null;
   const [g, t, r] = await Promise.all([
@@ -20,11 +15,12 @@ export async function fetchGames(): Promise<Game[] | null> {
   return g.data.map((x) => toGame(x, (t.data ?? []).filter((y) => y.game_id === x.id).map((y) => y.tag), (r.data ?? []).find((y) => y.game_id === x.id)));
 }
 
-export function useGames() {
-  const [list, setList] = useState<Game[]>(mock);
-  const [live, setLive] = useState(false);
-  useEffect(() => { fetchGames().then((d) => { if (d) { setList(d); setLive(true); } }); }, []);
-  return { games: list, live };
+export function useGames(initial?: Game[]) {
+  const [list, setList] = useState<Game[]>(initial ?? mock);
+  const [live, setLive] = useState(!!initial);
+  const [loading, setLoading] = useState(!initial);
+  useEffect(() => { fetchGames().then((d) => { if (d) { setList(d); setLive(true); } }).finally(() => setLoading(false)); }, []);
+  return { games: list, live, loading };
 }
 
 export type Cmt = { id: number; user: string; text: string; likes: number; liked: boolean; time: string };
@@ -46,9 +42,10 @@ export async function rateGame(gameId: string, stars: number) { if (!(await need
 export function useLive<T>(fetcher: () => Promise<T | null>, fallback: T) {
   const [data, setData] = useState<T>(fallback);
   const [live, setLive] = useState(false);
-  const reload = () => fetcher().then((d) => { if (d) { setData(d); setLive(true); } });
+  const [loading, setLoading] = useState(supabaseReady);
+  const reload = () => fetcher().then((d) => { if (d) { setData(d); setLive(true); } }).finally(() => setLoading(false));
   useEffect(() => { if (supabaseReady) reload(); }, []);
-  return { data, live, reload };
+  return { data, live, loading, reload };
 }
 const bi = (zh: string, en?: string) => ({ zh: zh ?? "", en: en || zh || "" });
 const mmdd = (d: string) => { const x = new Date(d); return `${String(x.getMonth() + 1).padStart(2, "0")}/${String(x.getDate()).padStart(2, "0")}`; };
@@ -142,3 +139,15 @@ export const fetchReplies = async (postId: number) => {
 };
 export async function postReply(postId: number, body: string) { if (!(await needLogin())) return false; return !(await supabase.from("post_replies").insert({ post_id: postId, body })).error; }
 export async function likePost(postId: number) { const u = await needLogin(); if (!u) return; const d = await supabase.from("post_likes").delete().match({ post_id: postId, user_id: u.id }).select(); if (!d.data?.length) await supabase.from("post_likes").insert({ post_id: postId }); }
+
+// ---------- meetup chat ----------
+export type Msg = { id: number; user: string; text: string };
+export const fetchMsgs = async (meetupId: number): Promise<Msg[] | null> => {
+  const r = await supabase.from("meetup_messages").select("id,body,profiles(name)").eq("meetup_id", meetupId).order("id").limit(100);
+  return r.error ? null : r.data.map((x: any) => ({ id: x.id, user: x.profiles?.name ?? "?", text: x.body }));
+};
+export async function sendMsg(meetupId: number, body: string) { if (!(await needLogin())) return false; return !(await supabase.from("meetup_messages").insert({ meetup_id: meetupId, body })).error; }
+export function subscribeMsgs(meetupId: number, cb: () => void) {
+  const ch = supabase.channel(`meetup-${meetupId}`).on("postgres_changes", { event: "INSERT", schema: "public", table: "meetup_messages", filter: `meetup_id=eq.${meetupId}` }, cb).subscribe();
+  return () => { supabase.removeChannel(ch); };
+}

@@ -139,3 +139,10 @@ export function Island() {
     </div>
   );
 }
+
+export function Bubble({ size = 26, color = "#6C8CF0" }: { size?: number; color?: string }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden><g className="rough"><path d="M4 5.500C4 4.600 4.700 4 5.500 4h13c.8 0 1.500.6 1.500 1.500v9c0 .9-.7 1.500-1.500 1.500H11l-4.500 4v-4H5.500C4.700 16 4 15.400 4 14.500z" fill={color} stroke={INK} strokeWidth="1.300" strokeLinejoin="round" /><circle cx="8.500" cy="10" r="1" fill={INK} /><circle cx="12" cy="10" r="1" fill={INK} /><circle cx="15.500" cy="10" r="1" fill={INK} /></g></svg>;
+}
+export function Magnifier({ size = 20 }: { size?: number }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden><g className="rough"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" strokeWidth="2.200" /><path d="M15 15l5.500 5.500" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" /></g></svg>;
+}

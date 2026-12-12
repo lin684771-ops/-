@@ -4,17 +4,17 @@ import { motion } from "framer-motion";
 import { releases as mockR, funds as mockF } from "@/lib/data";
 import { useLive, fetchReleases, fetchFunds } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal } from "@/components/ui";
+import { PageHead, Reveal, DataNote } from "@/components/ui";
 import { Hourglass } from "@/components/art";
 
 export default function New() {
   const { L, lang, t } = useI18n();
-  const { data: rel } = useLive<any[]>(fetchReleases, mockR);
+  const { data: rel, live, loading } = useLive<any[]>(fetchReleases, mockR);
   const { data: funds } = useLive<any[]>(fetchFunds, mockF);
   const days = (d: string) => Math.max(0, Math.ceil((new Date(d).getTime() - Date.now()) / 86400000));
   return (
     <>
-      <PageHead title={lang === "zh" ? "新作與募資" : "New & Crowdfunding"} sub={lang === "zh" ? "即將發售的新桌遊與正在募資的作品" : "Upcoming releases and live campaigns"} />
+      <PageHead title={lang === "zh" ? "新作與募資" : "New & Crowdfunding"} sub={lang === "zh" ? "即將發售的新桌遊與正在募資的作品" : "Upcoming releases and live campaigns"} note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-5">
         <section><h2 className="display mb-5 text-3xl font-bold">🆕 {lang === "zh" ? "即將發售" : "Coming soon"}</h2>
           <div className="space-y-3">{rel.map((r, i) => (

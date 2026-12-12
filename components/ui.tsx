@@ -4,16 +4,18 @@ import Link from "next/link";
 import { ReactNode, useRef } from "react";
 import { Game } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
+import { Meeple } from "./art";
 
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return <motion.div className={className} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .7, delay, ease: [.2, .8, .2, 1] }}>{children}</motion.div>;
 }
 
-export function PageHead({ title, sub }: { title: string; sub?: string }) {
+export function PageHead({ title, sub, note }: { title: string; sub?: string; note?: ReactNode }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-6 pt-4 sm:px-5 sm:pb-10 sm:pt-8">
+    <div className="relative mx-auto max-w-7xl px-4 pb-6 pt-4 sm:px-5 sm:pb-10 sm:pt-8">
+      <div className="pointer-events-none absolute right-4 top-24 hidden opacity-90 md:block"><motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 3, repeat: Infinity }}><Meeple size={72} color="#F28C38" /></motion.div></div>
       <motion.h1 initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .8, ease: [.2, .8, .2, 1] }} className="display text-5xl font-bold sm:text-6xl md:text-8xl">{title}</motion.h1>
-      {sub && <p className="mt-4 max-w-2xl text-muted">{sub}</p>}
+      <div className="mt-4 flex flex-wrap items-center gap-3">{sub && <p className="max-w-2xl text-muted">{sub}</p>}{note}</div>
     </div>
   );
 }
@@ -62,4 +64,20 @@ export function Radar({ stats, labels }: { stats: number[]; labels: string[] }) 
       {labels.map((l, i) => { const [x, y] = pt(i, 6.3); return <text key={l} x={x} y={y} fontSize="10" textAnchor="middle" dominantBaseline="middle" fill="currentColor">{l}</text>; })}
     </svg>
   );
+}
+
+export function DataNote({ live, loading }: { live: boolean; loading?: boolean }) {
+  const { lang } = useI18n();
+  if (loading) return <span className="chip !cursor-default">{lang === "zh" ? "載入中…" : "Loading…"}</span>;
+  if (live) return null;
+  return <span className="chip !cursor-default border-dashed" title="Supabase">{lang === "zh" ? "範例資料" : "Sample data"}</span>;
+}
+
+export function Empty({ text }: { text?: string }) {
+  const { lang } = useI18n();
+  return <div className="py-14 text-center text-muted"><div className="mb-2 flex justify-center"><Meeple size={44} face color="rgba(143,166,201,.5)" /></div>{text ?? (lang === "zh" ? "這裡還沒有內容，小人正在找。" : "Nothing here yet. The meeple is looking.")}</div>;
+}
+
+export function Skeleton({ n = 3 }: { n?: number }) {
+  return <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: n }).map((_, i) => <div key={i} className="card h-64 animate-pulse" />)}</div>;
 }

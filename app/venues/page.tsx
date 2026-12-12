@@ -4,11 +4,11 @@ import { venues as mock } from "@/lib/data";
 import { useLive, fetchVenues, reviewVenue } from "@/lib/api";
 import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, Tilt } from "@/components/ui";
+import { PageHead, Reveal, Tilt, DataNote } from "@/components/ui";
 
 export default function Venues() {
   const { L, lang } = useI18n();
-  const { data, live, reload } = useLive<any[]>(fetchVenues, mock);
+  const { data, live, loading, reload } = useLive<any[]>(fetchVenues, mock);
   const [q, setQ] = useState(""); const [city, setCity] = useState("");
   const [mine, setMine] = useState<Record<number, number>>({});
   const cities = Array.from(new Set(data.map((v) => v.city)));
@@ -16,7 +16,7 @@ export default function Venues() {
   const rate = (id: number, s: number) => { setMine({ ...mine, [id]: s }); if (supabaseReady) reviewVenue(id, s).then(reload); };
   return (
     <>
-      <PageHead title={lang === "zh" ? "桌遊店" : "Game Stores"} sub={lang === "zh" ? "找店、看評價、給評分" : "Find stores, read reviews, rate"} />
+      <PageHead title={lang === "zh" ? "桌遊店" : "Game Stores"} sub={lang === "zh" ? "找店、看評價、給評分" : "Find stores, read reviews, rate"} note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <div className="mb-6 flex flex-wrap gap-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={lang === "zh" ? "搜尋店名或標籤…" : "Search stores or tags…"} className="card min-w-[200px] flex-1 bg-transparent px-5 py-3 outline-none focus:border-gold" />

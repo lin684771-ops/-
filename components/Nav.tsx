@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { navGroups } from "@/lib/nav";
 import { usePathname } from "next/navigation";
-import { Meeple, Flower, Hourglass } from "./art";
+import { Meeple, Flower, Hourglass, Magnifier } from "./art";
 import SearchPalette from "./SearchPalette";
 
 export default function Nav() {
@@ -18,7 +18,9 @@ export default function Nav() {
   const catColors = ["#F28C38", "#3FA7A0", "#6C8CF0", "#E8708A", "#F2C14E"];
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); } if (e.key === "Escape") setMenu(false); };
-    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+    const o = () => setSearch(true);
+    window.addEventListener("keydown", k); window.addEventListener("open-search", o);
+    return () => { window.removeEventListener("keydown", k); window.removeEventListener("open-search", o); };
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = light ? "light" : "dark"; }, [light]);
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
@@ -30,7 +32,7 @@ export default function Nav() {
             <motion.span whileHover={{ rotate: [0, -12, 12, 0], y: -3 }} className="grid h-9 w-9 place-items-center"><Meeple size={34} /></motion.span>{t("brand")}
           </Link>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <button onClick={() => setSearch(true)} className="flex h-10 items-center gap-2 rounded-full border border-line px-3 text-sm text-muted hover:border-gold" aria-label="search">🔍<span className="hidden md:inline">{t("search").slice(0, 8)}…</span><kbd className="hidden rounded bg-line px-1.5 text-xs md:inline">⌘K</kbd></button>
+            <button onClick={() => setSearch(true)} className="flex h-10 items-center gap-2 rounded-full border border-line px-3 text-sm text-muted hover:border-gold" aria-label="search"><Magnifier size={18} /><span className="hidden md:inline">{t("search").slice(0, 8)}…</span><kbd className="hidden rounded bg-line px-1.5 text-xs md:inline">⌘K</kbd></button>
             <button onClick={() => setLang(lang === "zh" ? "en" : "zh")} className="chip">{lang === "zh" ? "EN" : "中"}</button>
             <button onClick={() => setLight(!light)} className="chip" aria-label="theme">{light ? "🌙" : "☀️"}</button>
             <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold !py-2 text-sm whitespace-nowrap max-sm:!hidden">{t("nav.login")}</Link>

@@ -3,14 +3,14 @@ import { motion } from "framer-motion";
 import { funds as mock } from "@/lib/data";
 import { useLive, fetchFunds } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, Tilt } from "@/components/ui";
+import { PageHead, Reveal, Tilt, DataNote } from "@/components/ui";
 import { Hourglass } from "@/components/art";
 export default function Fund() {
   const { t, L } = useI18n();
-  const { data: funds } = useLive(fetchFunds, mock);
+  const { data: funds, live, loading } = useLive(fetchFunds, mock);
   return (
     <>
-      <PageHead title={t("nav.fund")} />
+      <PageHead title={t("nav.fund")} note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3">
         {funds.map((f, i) => {
           const p = Math.round((f.raised / f.goal) * 100);

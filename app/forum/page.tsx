@@ -5,7 +5,7 @@ import { posts as mock, boards } from "@/lib/data";
 import { useLive, fetchThreads, createPost, fetchReplies, postReply, likePost, Thread } from "@/lib/api";
 import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal } from "@/components/ui";
+import { PageHead, Reveal, DataNote } from "@/components/ui";
 
 const fallback: Thread[] = mock.map((p) => ({ id: p.id, board: p.board, title: p.title.zh, user: p.user, replies: p.replies, likes: p.likes }));
 
@@ -25,7 +25,7 @@ function Replies({ id, live }: { id: number; live: boolean }) {
 
 export default function Forum() {
   const { t, lang } = useI18n();
-  const { data: threads, live, reload } = useLive<Thread[]>(fetchThreads, fallback);
+  const { data: threads, live, loading, reload } = useLive<Thread[]>(fetchThreads, fallback);
   const [board, setBoard] = useState("全部"); const [open, setOpen] = useState<number | null>(null);
   const [txt, setTxt] = useState(""); const [pick, setPick] = useState("新手討論");
   const [likedLocal, setLiked] = useState<number[]>([]);
@@ -34,7 +34,7 @@ export default function Forum() {
   const like = (p: Thread) => { if (live) likePost(p.id).then(reload); else setLiked(likedLocal.includes(p.id) ? likedLocal.filter((x) => x !== p.id) : [...likedLocal, p.id]); };
   return (
     <>
-      <PageHead title={lang === "zh" ? "討論社區" : "Community"} sub={lang === "zh" ? "新手提問、規則討論、自製作品、二手交易" : "Questions, rules, homebrew and trading"} />
+      <PageHead title={lang === "zh" ? "討論社區" : "Community"} sub={lang === "zh" ? "新手提問、規則討論、自製作品、二手交易" : "Questions, rules, homebrew and trading"} note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto max-w-4xl space-y-3 px-4 sm:px-5">
         <div className="flex gap-2 overflow-x-auto pb-1">{boards.map((b) => <button key={b} className={`chip whitespace-nowrap ${board === b ? "on" : ""}`} onClick={() => setBoard(b)}>{b}</button>)}</div>
         <div className="card flex flex-wrap gap-2 p-3">

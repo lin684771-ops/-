@@ -3,16 +3,16 @@ import { useState } from "react";
 import { stories as mock } from "@/lib/data";
 import { useLive, fetchStories } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, Tilt } from "@/components/ui";
+import { PageHead, Reveal, Tilt, DataNote } from "@/components/ui";
 
 const tabs = [["larp", "Larp"], ["murder", "劇本殺 Murder Mystery"], ["trpg", "TRPG"]] as const;
 export default function Story() {
   const { L } = useI18n();
-  const { data: stories } = useLive<any>(fetchStories, mock);
+  const { data: stories, live, loading } = useLive<any>(fetchStories, mock);
   const [tab, setTab] = useState<(typeof tabs)[number][0]>("larp");
   return (
     <>
-      <PageHead title="Larp / TRPG / 劇本殺" />
+      <PageHead title="Larp / TRPG / 劇本殺" note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto max-w-7xl px-5">
         <div className="mb-8 flex flex-wrap gap-2">{tabs.map(([k, l]) => <button key={k} className={`chip ${tab === k ? "on" : ""}`} onClick={() => setTab(k)}>{l}</button>)}
           {tab === "trpg" && <button className="btn btn-gold ml-auto !py-2 text-sm">✍️ 創作者後台 Creator Studio</button>}</div>

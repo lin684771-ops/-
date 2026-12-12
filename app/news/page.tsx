@@ -2,13 +2,13 @@
 import { news as mock } from "@/lib/data";
 import { useLive, fetchNews } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal } from "@/components/ui";
+import { PageHead, Reveal, DataNote } from "@/components/ui";
 export default function News() {
   const { t, L } = useI18n();
-  const { data: news } = useLive(fetchNews, mock);
+  const { data: news, live, loading } = useLive(fetchNews, mock);
   return (
     <>
-      <PageHead title={t("nav.news")} />
+      <PageHead title={t("nav.news")} note={<DataNote live={live} loading={loading} />} />
       <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2">
         {news.map((n, i) => (
           <Reveal key={n.id} delay={i * .06} className={i === 0 ? "md:col-span-2" : ""}>
