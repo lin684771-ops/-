@@ -7,8 +7,11 @@ import BottomBar from "@/components/BottomBar";
 import Cursor from "@/components/Cursor";
 import { RoughDefs, Backdrop } from "@/components/art";
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0B1426" };
-export const metadata: Metadata = { title: "揪式桌遊 JieShi Games", description: "桌遊資料庫、教學、揪團、擲骰、計分、語音主持" };
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0B1426" };
+export const metadata: Metadata = {
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "揪式桌遊", statusBarStyle: "black-translucent" },
+  icons: { icon: "/icon.svg", apple: "/icon.svg" }, title: "揪式桌遊 JieShi Games", description: "桌遊資料庫、教學、揪團、擲骰、計分、語音主持" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

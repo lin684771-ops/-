@@ -1,0 +1,10 @@
+{
+  "name": "揪式桌遊",
+  "short_name": "揪式桌遊",
+  "description": "桌遊資料庫、教學、揪團、擲骰計分與語音主持",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C1830",
+  "theme_color": "#0B1426",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

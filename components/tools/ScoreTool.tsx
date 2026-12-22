@@ -26,8 +26,8 @@ export function ScoreTool() {
             </div>
           </motion.div>
         ))}
-        <div className="flex gap-2 pt-2">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("addPlayer")} className="card flex-1 bg-transparent px-5 py-3 outline-none" />
+        <div className="flex flex-wrap gap-2 pt-2">
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("addPlayer")} className="card min-w-0 flex-1 bg-transparent px-5 py-3 outline-none" />
           <button className="btn btn-gold" onClick={() => { if (name.trim()) { setPs([...ps, { n: name, s: 0 }]); setName(""); } }}>＋</button>
           <button className="btn" onClick={() => setPs(ps.map((p) => ({ ...p, s: 0 })))}>{t("reset")}</button>
         </div>

@@ -28,15 +28,15 @@ export default function Nav() {
     <>
       <header className="fixed inset-x-0 top-0 z-[70] h-16 border-b border-line bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-7xl items-center gap-2 px-4 sm:px-5">
-          <Link href="/" onClick={() => setMenu(false)} className="display flex items-center gap-2 whitespace-nowrap text-lg font-bold sm:text-xl">
+          <Link href="/" onClick={() => setMenu(false)} className="display flex items-center gap-1.5 whitespace-nowrap text-base font-bold min-[360px]:gap-2 min-[360px]:text-lg sm:text-xl">
             <motion.span whileHover={{ rotate: [0, -12, 12, 0], y: -3 }} className="grid h-9 w-9 place-items-center"><Meeple size={34} /></motion.span>{t("brand")}
           </Link>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <button onClick={() => setSearch(true)} className="flex h-10 items-center gap-2 rounded-full border border-line px-3 text-sm text-muted hover:border-gold" aria-label="search"><Magnifier size={18} /><span className="hidden md:inline">{t("search").slice(0, 8)}…</span><kbd className="hidden rounded bg-line px-1.5 text-xs md:inline">⌘K</kbd></button>
             <button onClick={() => setLang(lang === "zh" ? "en" : "zh")} className="chip">{lang === "zh" ? "EN" : "中"}</button>
-            <button onClick={() => setLight(!light)} className="chip" aria-label="theme">{light ? "🌙" : "☀️"}</button>
+            <button onClick={() => setLight(!light)} className="chip max-sm:!hidden" aria-label="theme">{light ? "🌙" : "☀️"}</button>
             <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold !py-2 text-sm whitespace-nowrap max-sm:!hidden">{t("nav.login")}</Link>
-            <button onClick={() => setMenu(!menu)} className="flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-bold text-bg" aria-expanded={menu}>
+            <button onClick={() => setMenu(!menu)} className="flex h-10 items-center gap-2 rounded-full bg-fg px-3 text-sm font-bold text-bg sm:px-4" aria-expanded={menu}>
               <span className="relative block h-3 w-5"><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 rotate-45" : "top-0"}`} /><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 -rotate-45" : "top-3"}`} /></span>
               <span className="hidden sm:inline">{menu ? (lang === "zh" ? "收起" : "Close") : (lang === "zh" ? "地圖" : "Map")}</span>
             </button>
@@ -72,7 +72,7 @@ export default function Nav() {
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .9 }} className="flex items-center justify-center gap-3 pt-2 text-sm text-muted"><Flower size={22} /><Hourglass size={18} /><Flower size={22} color="#F6E9D2" /></motion.div>
                 </div>
               </div>
-              <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold mt-8 w-full justify-center sm:hidden">{t("nav.login")}</Link>
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:hidden"><Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold justify-center">{t("nav.login")}</Link><button onClick={() => setLight(!light)} className="btn justify-center">{light ? "🌙" : "☀️"} {lang === "zh" ? "日夜" : "Theme"}</button></div>
             </div>
           </motion.div>
         )}
