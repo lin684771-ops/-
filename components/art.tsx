@@ -1,5 +1,5 @@
 "use client";
-import { CSSProperties } from "react";
+import { CSSProperties, useId } from "react";
 
 /** 手繪抖動濾鏡，掛在 layout 一次，其他 SVG 用 className="rough" 套用 */
 export function RoughDefs() {
@@ -21,19 +21,17 @@ export function RoughDefs() {
 }
 
 const INK = "#1B1230";
-// 卡卡頌風格 meeple：圓頭、雙臂展開、雙腿分開
-const BODY = "M10 8.2L4.6 9.3Q1.6 10 1.9 11.6Q2.2 12.8 4.4 12.9L7.7 12.6L6.5 20.4Q6.3 22.4 8.2 22.4L10.4 22.4Q11.6 22.4 11.8 21L12 17.4L12.2 21Q12.4 22.4 13.6 22.4L15.8 22.4Q17.7 22.4 17.5 20.4L16.3 12.6L19.6 12.9Q21.8 12.8 22.1 11.6Q22.4 10 19.4 9.3L14 8.2Z";
+// meeple：圓頂頭、展開雙臂、倒 V 雙腿（無面部）
+const BODY = "M8.3 7.2C8.3 3.2 9.6 1.4 12 1.4C14.4 1.4 15.7 3.2 15.7 7.2L15.9 7.6C19 8.3 21.8 9.4 22.400 11.4C22.800 13 21.800 13.800 20.400 13.600L17.900 13.400C17.400 13.400 17.200 13.900 17.600 14.600L20.400 20.200C20.900 21.400 20.300 22.400 19.200 22.400L15.300 22.400C14.600 22.400 14.200 22 13.900 21.400L12 17.200L10.100 21.400C9.800 22 9.400 22.400 8.700 22.400L4.800 22.400C3.700 22.400 3.100 21.400 3.600 20.200L6.400 14.600C6.800 13.900 6.600 13.400 6.100 13.400L3.600 13.600C2.200 13.800 1.200 13 1.600 11.400C2.200 9.400 5 8.300 8.100 7.600Z";
 
-export function Meeple({ color = "#F28C38", size = 32, face = true, className = "", style }: { color?: string; size?: number; face?: boolean; className?: string; style?: CSSProperties }) {
+export function Meeple({ color = "#F2493A", size = 32, className = "", style }: { color?: string; size?: number; face?: boolean; className?: string; style?: CSSProperties }) {
+  const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} className={className} style={style} aria-hidden>
-      <g className="rough" strokeLinejoin="round" strokeLinecap="round">
-        <g stroke={INK} strokeWidth="2.6" fill={INK}><path d={BODY} /><circle cx="12" cy="5.2" r="3.5" /></g>
-        <g fill={color}><path d={BODY} /><circle cx="12" cy="5.2" r="3.5" /></g>
-        <path d="M9.800 3.600c.7-.9 1.800-1.200 2.800-.9" stroke="#fff" strokeOpacity=".55" strokeWidth="1" fill="none" />
-        <path d="M6.800 14.200l-.6 5" stroke="#000" strokeOpacity=".12" strokeWidth="1.200" fill="none" />
-        {face && <><circle cx="10.800" cy="5.400" r=".6" fill={INK} /><circle cx="13.200" cy="5.400" r=".6" fill={INK} /></>}
-      </g>
+      <defs><clipPath id={id}><path d={BODY} /></clipPath></defs>
+      <path d={BODY} fill={color} />
+      <path d={BODY} fill="#000" opacity=".12" />
+      <circle cx="9" cy="6" r="19" fill={color} clipPath={`url(#${id})`} />
     </svg>
   );
 }

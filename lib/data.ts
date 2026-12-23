@@ -32,10 +32,10 @@ export const games: Game[] = [
 ];
 
 export const news = [
-  { id: 1, tag: "新品", title: b("《展翅翱翔》亞洲版新擴充確認發售", "Wingspan Asia expansion confirmed"), date: "11/28", color: "#5B8DEF" },
-  { id: 2, tag: "活動", title: b("台北桌遊展 2027 售票開跑", "Taipei Board Game Expo 2027 tickets open"), date: "11/26", color: "#6C8CF0" },
-  { id: 3, tag: "評測", title: b("本月最值得入手的五款輕度遊戲", "Five light games worth buying this month"), date: "11/24", color: "#F2C14E" },
-  { id: 4, tag: "產業", title: b("獨立設計師在募資平台的新趨勢", "New trends for indie designers on crowdfunding"), date: "11/20", color: "#2FA39A" },
+  { id: 1, tag: "新品", title: b("《展翅翱翔》亞洲版新擴充確認發售", "Wingspan Asia expansion confirmed"), date: "11/28", ageDays: 3, color: "#5B8DEF" },
+  { id: 2, tag: "活動", title: b("台北桌遊展 2027 售票開跑", "Taipei Board Game Expo 2027 tickets open"), date: "11/26", ageDays: 5, color: "#6C8CF0" },
+  { id: 3, tag: "評測", title: b("本月最值得入手的五款輕度遊戲", "Five light games worth buying this month"), date: "11/24", ageDays: 14, color: "#F2C14E" },
+  { id: 4, tag: "產業", title: b("獨立設計師在募資平台的新趨勢", "New trends for indie designers on crowdfunding"), date: "11/20", ageDays: 40, color: "#2FA39A" },
 ];
 
 export const comments = [
@@ -45,22 +45,22 @@ export const comments = [
 ];
 
 export const posts = [
-  { id: 1, board: "新手討論", title: b("第一次買桌遊該選哪一款？", "First board game purchase?"), user: "新手小白", replies: 34, likes: 56 },
-  { id: 2, board: "規則問答", title: b("卡坦島強盜可以放回沙漠嗎？", "Can the robber return to desert in Catan?"), user: "規則王", replies: 12, likes: 21 },
-  { id: 3, board: "自製遊戲", title: b("我做了一款 15 分鐘的卡牌遊戲，求試玩", "Made a 15-min card game, need playtesters"), user: "Designer_J", replies: 27, likes: 48 },
-  { id: 4, board: "二手交易", title: b("[出售] 瘟疫危機 全擴充 9 成新", "[Sell] Pandemic with all expansions"), user: "賣家A", replies: 5, likes: 3 },
+  { id: 1, board: "新手討論", title: b("第一次買桌遊該選哪一款？", "First board game purchase?"), user: "新手小白", replies: 34, likes: 56, ageDays: 1 },
+  { id: 2, board: "規則問答", title: b("卡坦島強盜可以放回沙漠嗎？", "Can the robber return to desert in Catan?"), user: "規則王", replies: 12, likes: 21, ageDays: 6 },
+  { id: 3, board: "自製遊戲", title: b("我做了一款 15 分鐘的卡牌遊戲，求試玩", "Made a 15-min card game, need playtesters"), user: "Designer_J", replies: 27, likes: 48, ageDays: 20 },
+  { id: 4, board: "二手交易", title: b("[出售] 瘟疫危機 全擴充 9 成新", "[Sell] Pandemic with all expansions"), user: "賣家A", replies: 5, likes: 3, ageDays: 70 },
 ];
 
 export const funds = [
-  { id: 1, name: b("星海行商", "Star Traders"), emoji: "🚀", goal: 800000, raised: 1260000, days: 12, color: "#5B8DEF" },
-  { id: 2, name: b("貓咪咖啡廳", "Cat Café"), emoji: "🐱", goal: 300000, raised: 187000, days: 21, color: "#E56B9B" },
-  { id: 3, name: b("龍脈", "Dragon Veins"), emoji: "🐉", goal: 1000000, raised: 412000, days: 30, color: "#6C8CF0" },
+  { id: 1, name: b("星海行商", "Star Traders"), emoji: "🚀", goal: 800000, raised: 1260000, days: 12, color: "#5B8DEF", ageDays: 25 },
+  { id: 2, name: b("貓咪咖啡廳", "Cat Café"), emoji: "🐱", goal: 300000, raised: 187000, days: 21, color: "#E56B9B", ageDays: 9 },
+  { id: 3, name: b("龍脈", "Dragon Veins"), emoji: "🐉", goal: 1000000, raised: 412000, days: 30, color: "#6C8CF0", ageDays: 2 },
 ];
 
 export const groups = [
-  { id: 1, game: b("卡坦島", "Catan"), place: b("台北・信義", "Taipei · Xinyi"), when: "12/06 14:00", inHours: 5, seats: 4, joined: 3, host: "阿凱" },
-  { id: 2, game: b("密碼領域", "Codenames"), place: b("台中・西區", "Taichung · West"), when: "12/07 19:00", inHours: 52, seats: 8, joined: 5, host: "Momo" },
-  { id: 3, game: b("幽港迷城", "Gloomhaven"), place: b("線上・語音", "Online · Voice"), when: "12/08 20:00", inHours: 130, seats: 4, joined: 2, host: "小熊" },
+  { id: 1, game: b("卡坦島", "Catan"), place: b("台北・信義", "Taipei · Xinyi"), when: "12/06 14:00", kind: "桌遊", region: "台北", inHours: 5, seats: 4, joined: 3, host: "阿凱" },
+  { id: 2, game: b("密碼領域", "Codenames"), place: b("台中・西區", "Taichung · West"), when: "12/07 19:00", kind: "桌遊", region: "台中", inHours: 52, seats: 8, joined: 5, host: "Momo" },
+  { id: 3, game: b("幽港迷城", "Gloomhaven"), place: b("線上・語音", "Online · Voice"), when: "12/08 20:00", kind: "TRPG", region: "線上", inHours: 130, seats: 4, joined: 2, host: "小熊" },
 ];
 
 export const learn = {

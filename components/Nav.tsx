@@ -46,7 +46,7 @@ export default function Nav() {
             <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold !py-2 text-sm whitespace-nowrap max-sm:!hidden">{t("nav.login")}</Link>
             <button onClick={() => setMenu(!menu)} className="flex h-10 items-center gap-2 rounded-full bg-fg px-3 text-sm font-bold text-bg sm:px-4" aria-expanded={menu}>
               <span className="relative block h-3 w-5"><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 rotate-45" : "top-0"}`} /><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 -rotate-45" : "top-3"}`} /></span>
-              <span className="hidden sm:inline">{menu ? (lang === "zh" ? "收起" : "Close") : (lang === "zh" ? "地圖" : "Map")}</span>
+              <span className="hidden sm:inline">{menu ? (lang === "zh" ? "收起" : "Close") : (lang === "zh" ? "選單" : "Menu")}</span>
             </button>
           </div>
         </div>

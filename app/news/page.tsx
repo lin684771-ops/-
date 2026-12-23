@@ -2,13 +2,18 @@
 import { news as mock } from "@/lib/data";
 import { useLive, fetchNews } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, DataNote } from "@/components/ui";
+import { useState } from "react";
+import { PageHead, Reveal, DataNote, TimeChips, TimeRange, inRange } from "@/components/ui";
 export default function News() {
   const { t, L } = useI18n();
-  const { data: news, live, loading } = useLive(fetchNews, mock);
+  const { data: all, live, loading } = useLive(fetchNews, mock);
+  const [range, setRange] = useState<TimeRange>("all"); const [tag, setTag] = useState("");
+  const tags = [...new Set(all.map((n) => n.tag))];
+  const news = all.filter((n) => inRange((n as any).ageDays, range) && (!tag || n.tag === tag));
   return (
     <>
       <PageHead title={t("nav.news")} note={<DataNote live={live} loading={loading} />} />
+      <div className="mx-auto max-w-7xl space-y-3 px-5 pb-6"><TimeChips value={range} onChange={setRange} /><div className="flex flex-wrap gap-2"><button className={`chip ${!tag ? "on" : ""}`} onClick={() => setTag("")}>全部</button>{tags.map((x) => <button key={x} className={`chip ${tag === x ? "on" : ""}`} onClick={() => setTag(x)}>{x}</button>)}</div></div>
       <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2">
         {news.map((n, i) => (
           <Reveal key={n.id} delay={i * .06} className={i === 0 ? "md:col-span-2" : ""}>

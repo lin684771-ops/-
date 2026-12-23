@@ -9,8 +9,8 @@ export const navGroups: NavGroup[] = [
     { href: "/learn", label: b("教學與速查卡", "Guides & cards") }, { href: "/pnp", label: b("PnP 擴充設計", "PnP design lab") } ] },
   { id: "03", title: b("社群", "Community"), blurb: b("討論、揪團、找人", "Forum, meetups, people"), items: [
     { href: "/forum", label: b("討論社區", "Forum") }, { href: "/groups", label: b("桌遊揪團", "Meetups") }, { href: "/directory", label: b("人與作品", "People & works") } ] },
-  { id: "04", title: b("劇本", "Stories"), blurb: b("Larp、劇本殺、TRPG", "Larp, murder mystery, TRPG"), items: [
-    { href: "/story", label: b("劇本總覽", "All stories") } ] },
+  { id: "04", title: b("玩樂", "Play"), blurb: b("小遊戲、劇本殺、TRPG、Larp", "Mini games & stories"), items: [
+    { href: "/play", label: b("小遊戲（海龜湯・大地遊戲）", "Mini games") }, { href: "/story", label: b("劇本總覽", "Stories") } ] },
   { id: "05", title: b("工具", "Tools"), blurb: b("擲骰、計分、語音主持", "Dice, scoreboard, voice host"), items: [
     { href: "/table", label: b("桌遊助手（擲骰・計分・Token・規則）", "Game helper") }, { href: "/dice", label: b("線上擲骰", "Dice") }, { href: "/score", label: b("計分板", "Scoreboard") }, { href: "/voice", label: b("語音主持", "Voice host") } ] },
 ];

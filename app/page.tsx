@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
-import { useGames } from "@/lib/api";
+import { useGames, useLive, fetchNews, fetchThreads, Thread } from "@/lib/api";
+import { news as mockNews, posts as mockPosts } from "@/lib/data";
+import { useMarks } from "@/lib/marks";
 import { GameCard, Reveal } from "@/components/ui";
 import Board from "@/components/Board";
 
@@ -10,6 +12,12 @@ const quick: [string, string, string, string][] = [["/games", "找桌遊", "Find
 export default function Home() {
   const { t, lang } = useI18n();
   const { games } = useGames();
+  const { L } = useI18n();
+  const { data: news } = useLive(fetchNews, mockNews);
+  const { data: threads } = useLive<Thread[]>(fetchThreads, mockPosts.map((p) => ({ id: p.id, board: p.board, title: p.title.zh, user: p.user, replies: p.replies, likes: p.likes })));
+  const { stat } = useMarks(); const zh = lang === "zh";
+  const hotGames = [...games].sort((a, b) => stat("game", b.id).views - stat("game", a.id).views).slice(0, 3);
+  const hotPosts = [...threads].sort((a, b) => b.likes + b.replies - (a.likes + a.replies)).slice(0, 3);
   return (
     <>
       <section className="px-4 pb-6 pt-4 sm:px-5">
@@ -23,6 +31,19 @@ export default function Home() {
         </div>
         <p className="mb-4 text-center text-sm text-muted">{lang === "zh" ? "你是一隻小小的 meeple，眼前是一整張巨大的桌遊世界。或擲骰，走一趟看看。" : "Or roll the dice and wander."}</p>
         <Board />
+      </section>
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-10 sm:px-5 lg:grid-cols-2">
+        <Reveal><div className="card h-full p-5">
+          <div className="mb-3 flex items-center justify-between"><h2 className="display text-2xl font-bold">📰 {zh ? "新聞版" : "News"}</h2><Link href="/news" className="text-sm underline">{t("more")}</Link></div>
+          <div className="divide-y divide-line">{news.slice(0, 4).map((n) => <Link key={n.id} href="/news" className="flex items-start gap-3 py-3 transition-colors hover:text-gold"><span className="rounded-full border px-2 text-xs" style={{ borderColor: n.color }}>{n.tag}</span><span className="flex-1 font-medium leading-snug">{L(n.title)}</span><span className="text-xs text-muted">{n.date}</span></Link>)}</div>
+        </div></Reveal>
+        <Reveal delay={.08}><div className="card h-full p-5">
+          <div className="mb-3 flex items-center justify-between"><h2 className="display text-2xl font-bold">🔥 {zh ? "熱門版" : "Trending"}</h2><Link href="/forum" className="text-sm underline">{t("more")}</Link></div>
+          <p className="mb-1 text-xs text-muted">{zh ? "熱門貼文" : "Posts"}</p>
+          <div className="divide-y divide-line">{hotPosts.map((p) => <Link key={p.id} href="/forum" className="flex items-start gap-3 py-2.5 transition-colors hover:text-gold"><span className="flex-1 leading-snug">{p.title}</span><span className="whitespace-nowrap text-xs text-muted">🤍 {p.likes} · 💬 {p.replies}</span></Link>)}</div>
+          <p className="mb-1 mt-3 text-xs text-muted">{zh ? "熱門桌遊（瀏覽最高）" : "Games (most viewed)"}</p>
+          <div className="flex flex-wrap gap-2">{hotGames.map((g, i) => <Link key={g.id} href={`/games/${g.id}`} className="chip on">{i + 1}. {L(g.name)}</Link>)}</div>
+        </div></Reveal>
       </section>
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-20">
         <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">{t("hot")}</h2><Link href="/games" className="underline">{t("more")}</Link></div></Reveal>

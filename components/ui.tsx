@@ -103,3 +103,11 @@ export function SortChips({ value, onChange }: { value: string; onChange: (v: st
   const opts: [string, string, string][] = [["default", "預設", "Default"], ["likes", "最多愛心", "Most liked"], ["favs", "收藏最多", "Most saved"], ["views", "瀏覽最高", "Most viewed"]];
   return <div className="flex flex-wrap items-center gap-2"><span className="mr-1 text-sm text-muted">{lang === "zh" ? "排序" : "Sort"}</span>{opts.map(([v, zh, en]) => <button key={v} className={`chip ${value === v ? "on" : ""}`} onClick={() => onChange(v)}>{lang === "zh" ? zh : en}</button>)}</div>;
 }
+
+export type TimeRange = "all" | "week" | "month" | "year";
+export const inRange = (ageDays: number | undefined, r: TimeRange) => r === "all" || ageDays == null || ageDays <= { week: 7, month: 30, year: 365 }[r];
+export function TimeChips({ value, onChange }: { value: TimeRange; onChange: (v: TimeRange) => void }) {
+  const { lang } = useI18n();
+  const o: [TimeRange, string, string][] = [["week", "最近一週", "Past week"], ["month", "最近一個月", "Past month"], ["year", "最近一年", "Past year"], ["all", "有史以來", "All time"]];
+  return <div className="flex flex-wrap items-center gap-2"><span className="mr-1 text-sm text-muted">{lang === "zh" ? "時間" : "Time"}</span>{o.map(([v, zh, en]) => <button key={v} className={`chip ${value === v ? "on" : ""}`} onClick={() => onChange(v)}>{lang === "zh" ? zh : en}</button>)}</div>;
+}

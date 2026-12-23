@@ -3,14 +3,18 @@ import { motion } from "framer-motion";
 import { funds as mock } from "@/lib/data";
 import { useLive, fetchFunds } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, Tilt, DataNote } from "@/components/ui";
+import { useState } from "react";
+import { PageHead, Reveal, Tilt, DataNote, TimeChips, TimeRange, inRange } from "@/components/ui";
 import { Hourglass } from "@/components/art";
 export default function Fund() {
   const { t, L } = useI18n();
-  const { data: funds, live, loading } = useLive(fetchFunds, mock);
+  const { data: all, live, loading } = useLive(fetchFunds, mock);
+  const [range, setRange] = useState<TimeRange>("all");
+  const funds = all.filter((f) => inRange((f as any).ageDays, range));
   return (
     <>
       <PageHead title={t("nav.fund")} note={<DataNote live={live} loading={loading} />} />
+      <div className="mx-auto max-w-7xl px-5 pb-6"><TimeChips value={range} onChange={setRange} /></div>
       <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3">
         {funds.map((f, i) => {
           const p = Math.round((f.raised / f.goal) * 100);

@@ -50,10 +50,11 @@ export function useLive<T>(fetcher: () => Promise<T | null>, fallback: T) {
 const bi = (zh: string, en?: string) => ({ zh: zh ?? "", en: en || zh || "" });
 const mmdd = (d: string) => { const x = new Date(d); return `${String(x.getMonth() + 1).padStart(2, "0")}/${String(x.getDate()).padStart(2, "0")}`; };
 
+const age = (t: string) => Math.max(0, Math.floor((Date.now() - new Date(t).getTime()) / 86400000));
 export const fetchNews = async () => {
   const r = await supabase.from("news").select("*").order("created_at", { ascending: false });
   if (r.error || !r.data?.length) return null;
-  return r.data.map((x) => ({ id: x.id as number, tag: x.tag as string, title: bi(x.title_zh, x.title_en), date: mmdd(x.created_at), color: (x.color as string) ?? "#8B5CF6" }));
+  return r.data.map((x) => ({ id: x.id as number, tag: x.tag as string, title: bi(x.title_zh, x.title_en), date: mmdd(x.created_at), ageDays: age(x.created_at), color: (x.color as string) ?? "#8B5CF6" }));
 };
 export const fetchPosts = async () => {
   const r = await supabase.from("posts").select("id,board,title,created_at,profiles(name)").order("created_at", { ascending: false });
@@ -65,7 +66,7 @@ export const fetchFunds = async () => {
   const r = await supabase.from("fundings").select("*");
   if (r.error || !r.data?.length) return null;
   return r.data.map((x) => ({ id: x.id as number, name: bi(x.name_zh, x.name_en), emoji: (x.emoji as string) ?? "🎲", goal: x.goal as number, raised: x.raised as number, color: (x.color as string) ?? "#8B5CF6",
-    days: Math.max(0, Math.ceil((new Date(x.ends_at).getTime() - Date.now()) / 86400000)) }));
+    days: Math.max(0, Math.ceil((new Date(x.ends_at).getTime() - Date.now()) / 86400000)), ageDays: x.created_at ? age(x.created_at) : 0 }));
 };
 export const fetchStories = async () => {
   const r = await supabase.from("stories").select("*");
@@ -81,11 +82,11 @@ export const fetchMeetups = async () => {
   return m.data.map((x: any) => {
     const d = new Date(x.starts_at); const ms = (mem.data ?? []).filter((y) => y.meetup_id === x.id);
     return { id: x.id as number, game: bi(x.game), place: bi(x.place ?? ""), when: `${mmdd(x.starts_at)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
-      startsAt: x.starts_at as string, seats: x.seats as number, joined: ms.length, host: (x.profiles?.name as string) ?? "?", mine: !!u.user && ms.some((y) => y.user_id === u.user!.id) };
+      startsAt: x.starts_at as string, kind: (x.kind as string) ?? "桌遊", region: (x.region as string) ?? "", seats: x.seats as number, joined: ms.length, host: (x.profiles?.name as string) ?? "?", mine: !!u.user && ms.some((y) => y.user_id === u.user!.id) };
   });
 };
 export async function toggleJoin(id: number, mine: boolean) { const u = await needLogin(); if (!u) return; mine ? await supabase.from("meetup_members").delete().match({ meetup_id: id, user_id: u.id }) : await supabase.from("meetup_members").insert({ meetup_id: id }); }
-export async function createMeetup(game: string, place: string, startsAt: string, seats: number) { if (!(await needLogin())) return false; return !(await supabase.from("meetups").insert({ game, place, starts_at: startsAt, seats })).error; }
+export async function createMeetup(game: string, place: string, startsAt: string, seats: number, kind = "桌遊", region = "") { if (!(await needLogin())) return false; return !(await supabase.from("meetups").insert({ game, place, starts_at: startsAt, seats, kind, region })).error; }
 
 // ---------- dice realtime ----------
 export type Roll = { id: number; expr: string; total: number; user?: string };
@@ -127,11 +128,11 @@ export const fetchReleases = async () => {
 };
 
 // ---------- community ----------
-export type Thread = { id: number; board: string; title: string; user: string; replies: number; likes: number };
+export type Thread = { id: number; board: string; title: string; user: string; replies: number; likes: number; ageDays?: number };
 export const fetchThreads = async (): Promise<Thread[] | null> => {
   const r = await supabase.from("posts_ranked").select("*").order("created_at", { ascending: false });
   if (r.error || !r.data?.length) return null;
-  return r.data.map((x) => ({ id: x.id, board: x.board ?? "", title: x.title, user: x.user_name ?? "?", replies: Number(x.replies), likes: Number(x.likes) }));
+  return r.data.map((x) => ({ id: x.id, board: x.board ?? "", title: x.title, user: x.user_name ?? "?", replies: Number(x.replies), likes: Number(x.likes), ageDays: age(x.created_at) }));
 };
 export const fetchReplies = async (postId: number) => {
   const r = await supabase.from("post_replies").select("id,body,profiles(name)").eq("post_id", postId).order("id");
