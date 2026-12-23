@@ -81,7 +81,7 @@ export const fetchMeetups = async () => {
   return m.data.map((x: any) => {
     const d = new Date(x.starts_at); const ms = (mem.data ?? []).filter((y) => y.meetup_id === x.id);
     return { id: x.id as number, game: bi(x.game), place: bi(x.place ?? ""), when: `${mmdd(x.starts_at)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
-      seats: x.seats as number, joined: ms.length, host: (x.profiles?.name as string) ?? "?", mine: !!u.user && ms.some((y) => y.user_id === u.user!.id) };
+      startsAt: x.starts_at as string, seats: x.seats as number, joined: ms.length, host: (x.profiles?.name as string) ?? "?", mine: !!u.user && ms.some((y) => y.user_id === u.user!.id) };
   });
 };
 export async function toggleJoin(id: number, mine: boolean) { const u = await needLogin(); if (!u) return; mine ? await supabase.from("meetup_members").delete().match({ meetup_id: id, user_id: u.id }) : await supabase.from("meetup_members").insert({ meetup_id: id }); }

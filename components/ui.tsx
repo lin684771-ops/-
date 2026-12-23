@@ -5,9 +5,10 @@ import { ReactNode, useRef } from "react";
 import { Game } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { Meeple } from "./art";
+import { useMarks, Kind } from "@/lib/marks";
 
-export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  return <motion.div className={className} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .7, delay, ease: [.2, .8, .2, 1] }}>{children}</motion.div>;
+export function Reveal({ children, delay = 0, className = "", onEnter }: { children: ReactNode; delay?: number; className?: string; onEnter?: () => void }) {
+  return <motion.div className={className} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} onViewportEnter={onEnter} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .7, delay, ease: [.2, .8, .2, 1] }}>{children}</motion.div>;
 }
 
 export function PageHead({ title, sub, note }: { title: string; sub?: string; note?: ReactNode }) {
@@ -45,7 +46,7 @@ export function GameCard({ g }: { g: Game }) {
           <h3 className="display text-xl sm:text-2xl font-bold">{L(g.name)}</h3>
           <p className="mt-1 line-clamp-2 text-sm text-muted">{L(g.desc)}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">{g.tags.map((x) => <span key={x} className="chip">{x}</span>)}</div>
-          <div className="mt-3 text-xs text-muted">👥 {g.players} · ⏱ {g.time}{t("min")}</div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted"><span>👥 {g.players} · ⏱ {g.time}{t("min")}</span><MarkButtons kind="game" id={g.id} showViews /></div>
         </div>
       </Link>
     </Tilt>
@@ -80,4 +81,25 @@ export function Empty({ text }: { text?: string }) {
 
 export function Skeleton({ n = 3 }: { n?: number }) {
   return <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: n }).map((_, i) => <div key={i} className="card h-64 animate-pulse" />)}</div>;
+}
+
+const compact = (n: number) => (n >= 10000 ? (n / 10000).toFixed(1) + "萬" : n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
+export function MarkButtons({ kind, id, size = "sm", showViews = false }: { kind: Kind; id: string | number; size?: "sm" | "lg"; showViews?: boolean }) {
+  const { liked, faved, toggle, stat } = useMarks();
+  const s = stat(kind, id); const l = liked(kind, id); const f = faved(kind, id);
+  const stop = (fn: () => void) => (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); fn(); };
+  const cls = size === "lg" ? "px-4 py-2 text-base" : "px-2.5 py-1 text-xs";
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      <motion.button whileTap={{ scale: 1.25 }} onClick={stop(() => toggle("like", kind, id))} aria-pressed={l} aria-label="like" className={`chip !flex items-center gap-1 ${cls} ${l ? "on" : ""}`}>{l ? "❤️" : "🤍"} {compact(s.likes)}</motion.button>
+      <motion.button whileTap={{ scale: 1.25 }} onClick={stop(() => toggle("fav", kind, id))} aria-pressed={f} aria-label="favorite" className={`chip !flex items-center gap-1 ${cls} ${f ? "on" : ""}`}>{f ? "🔖" : "📑"} {compact(s.favs)}</motion.button>
+      {showViews || size === "lg" ? <span className={`inline-flex items-center gap-1 text-muted ${size === "lg" ? "text-sm" : "text-xs"}`}>👁 {compact(s.views)}</span> : null}
+    </span>
+  );
+}
+
+export function SortChips({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { lang } = useI18n();
+  const opts: [string, string, string][] = [["default", "預設", "Default"], ["likes", "最多愛心", "Most liked"], ["favs", "收藏最多", "Most saved"], ["views", "瀏覽最高", "Most viewed"]];
+  return <div className="flex flex-wrap items-center gap-2"><span className="mr-1 text-sm text-muted">{lang === "zh" ? "排序" : "Sort"}</span>{opts.map(([v, zh, en]) => <button key={v} className={`chip ${value === v ? "on" : ""}`} onClick={() => onChange(v)}>{lang === "zh" ? zh : en}</button>)}</div>;
 }

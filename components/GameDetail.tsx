@@ -8,6 +8,8 @@ import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { Radar, Reveal } from "@/components/ui";
 import { Meeple } from "@/components/art";
+import { MarkButtons } from "@/components/ui";
+import { useMarks } from "@/lib/marks";
 
 import type { Game } from "@/lib/data";
 
@@ -21,6 +23,8 @@ export default function GameDetail({ id, initial, live: initialLive }: { id: str
   useEffect(() => { reload(); }, [id]);
   const [txt, setTxt] = useState("");
   const [my, setMy] = useState(0);
+  const { bump } = useMarks();
+  useEffect(() => { bump("game", id); }, [id]);
   const sorted = [...list].sort((a, b) => b.likes - a.likes);
   const labels = lang === "zh" ? ["難度", "策略", "運氣", "互動", "重玩性"] : ["Difficulty", "Strategy", "Luck", "Interaction", "Replay"];
   const vals = Object.values(g.stats);
@@ -36,6 +40,7 @@ export default function GameDetail({ id, initial, live: initialLive }: { id: str
           <h1 className="display mt-3 text-4xl font-bold sm:text-6xl md:text-8xl">{L(g.name)}</h1>
           <p className="mt-4 text-lg text-muted">{L(g.desc)}</p>
           <div className="mt-4 text-sm">👥 {g.players} · ⏱ {g.time}{t("min")} · <span className="text-gold">★ {g.rating}</span> ({g.votes})</div>
+          <div className="mt-4"><MarkButtons kind="game" id={g.id} size="lg" /></div>
           <div className="mt-6 flex flex-wrap gap-3"><a href={g.buy} className="btn btn-red">🛒 {t("buy")}</a><a href={g.video} className="btn">▶ {t("video")}</a></div>
         </div>
       </div>
@@ -58,6 +63,7 @@ export default function GameDetail({ id, initial, live: initialLive }: { id: str
           <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => e.key === "Enter" && post()} placeholder={t("placeholder")} className="card flex-1 bg-transparent px-5 py-3 outline-none focus:border-gold" />
           <button onClick={post} className="btn btn-gold">{t("send")}</button>
         </div>
+        {!sorted.length && <p className="py-8 text-center text-muted">{lang === "zh" ? "成為第一個留言吧" : "Be the first to comment"}</p>}
         <div className="space-y-3">
           {sorted.map((c, i) => (
             <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 30 }} key={c.id} className={`card p-5 ${i === 0 && c.likes > 0 ? "!border-gold" : ""}`}>

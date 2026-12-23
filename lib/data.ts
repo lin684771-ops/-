@@ -58,9 +58,9 @@ export const funds = [
 ];
 
 export const groups = [
-  { id: 1, game: b("卡坦島", "Catan"), place: b("台北・信義", "Taipei · Xinyi"), when: "12/06 14:00", seats: 4, joined: 3, host: "阿凱" },
-  { id: 2, game: b("密碼領域", "Codenames"), place: b("台中・西區", "Taichung · West"), when: "12/07 19:00", seats: 8, joined: 5, host: "Momo" },
-  { id: 3, game: b("幽港迷城", "Gloomhaven"), place: b("線上・語音", "Online · Voice"), when: "12/08 20:00", seats: 4, joined: 2, host: "小熊" },
+  { id: 1, game: b("卡坦島", "Catan"), place: b("台北・信義", "Taipei · Xinyi"), when: "12/06 14:00", inHours: 5, seats: 4, joined: 3, host: "阿凱" },
+  { id: 2, game: b("密碼領域", "Codenames"), place: b("台中・西區", "Taichung · West"), when: "12/07 19:00", inHours: 52, seats: 8, joined: 5, host: "Momo" },
+  { id: 3, game: b("幽港迷城", "Gloomhaven"), place: b("線上・語音", "Online · Voice"), when: "12/08 20:00", inHours: 130, seats: 4, joined: 2, host: "小熊" },
 ];
 
 export const learn = {
@@ -127,3 +127,12 @@ export const releases = [
   { id: 2, name: b("貓咪咖啡廳", "Cat Café"), emoji: "🐱", color: "#E56B9B", date: "2027-02-09", publisher: "貓咪日常", blurb: b("經營可愛貓咪咖啡廳的輕度遊戲。", "A light cat-café management game.") },
   { id: 3, name: b("龍脈", "Dragon Veins"), emoji: "🐉", color: "#6C8CF0", date: "2027-03-11", publisher: "獨立團隊", blurb: b("東方奇幻區域控制遊戲。", "Eastern fantasy area-control.") },
 ];
+
+/** 範例統計（後端未連線時使用） */
+export const baseStats: Record<string, { likes: number; favs: number; views: number }> = {
+  "game:catan": { likes: 320, favs: 210, views: 5200 }, "game:pandemic": { likes: 180, favs: 260, views: 3100 },
+  "game:codenames": { likes: 410, favs: 150, views: 6400 }, "game:wingspan": { likes: 290, favs: 340, views: 4300 },
+  "game:gloomhaven": { likes: 150, favs: 380, views: 2500 }, "game:dixit": { likes: 230, favs: 120, views: 2900 },
+  "venue:1": { likes: 88, favs: 120, views: 1800 }, "venue:2": { likes: 140, favs: 70, views: 2600 },
+  "venue:3": { likes: 95, favs: 110, views: 1400 }, "venue:4": { likes: 60, favs: 45, views: 900 },
+};

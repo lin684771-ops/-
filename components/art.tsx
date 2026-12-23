@@ -21,15 +21,18 @@ export function RoughDefs() {
 }
 
 const INK = "#1B1230";
-const MEEPLE = "M12 2.4a3.7 3.7 0 0 0-2.5 6.4C7 9.6 5.3 10.6 2.8 11c-.9.2-1.2 1-.7 1.8l3.3 4.4c.4.5.9.6 1.4.4l1.2-.5V20c0 .9.6 1.6 1.5 1.6h5c.9 0 1.5-.7 1.5-1.6v-2.5l1.2.5c.5.2 1 .1 1.4-.4l3.3-4.4c.5-.8.2-1.6-.7-1.8-2.5-.4-4.2-1.4-6.7-2.2A3.7 3.7 0 0 0 12 2.4z";
+// 卡卡頌風格 meeple：圓頭、雙臂展開、雙腿分開
+const BODY = "M10 8.2L4.6 9.3Q1.6 10 1.9 11.6Q2.2 12.8 4.4 12.9L7.7 12.6L6.5 20.4Q6.3 22.4 8.2 22.4L10.4 22.4Q11.6 22.4 11.8 21L12 17.4L12.2 21Q12.4 22.4 13.6 22.4L15.8 22.4Q17.7 22.4 17.5 20.4L16.3 12.6L19.6 12.9Q21.8 12.8 22.1 11.6Q22.4 10 19.4 9.3L14 8.2Z";
 
 export function Meeple({ color = "#F28C38", size = 32, face = true, className = "", style }: { color?: string; size?: number; face?: boolean; className?: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} className={className} style={style} aria-hidden>
-      <g className="rough">
-        <path d={MEEPLE} fill={color} stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
-        <path d="M8.6 5.2c.9-1.3 2.6-1.8 4-1.1" stroke="#fff" strokeOpacity=".5" strokeWidth="1.1" strokeLinecap="round" fill="none" />
-        {face && <><circle cx="10.6" cy="6" r=".75" fill={INK} /><circle cx="13.4" cy="6" r=".75" fill={INK} /><path d="M11 7.6q1 .8 2 0" stroke={INK} strokeWidth=".7" fill="none" strokeLinecap="round" /></>}
+      <g className="rough" strokeLinejoin="round" strokeLinecap="round">
+        <g stroke={INK} strokeWidth="2.6" fill={INK}><path d={BODY} /><circle cx="12" cy="5.2" r="3.5" /></g>
+        <g fill={color}><path d={BODY} /><circle cx="12" cy="5.2" r="3.5" /></g>
+        <path d="M9.800 3.600c.7-.9 1.800-1.200 2.800-.9" stroke="#fff" strokeOpacity=".55" strokeWidth="1" fill="none" />
+        <path d="M6.800 14.200l-.6 5" stroke="#000" strokeOpacity=".12" strokeWidth="1.200" fill="none" />
+        {face && <><circle cx="10.800" cy="5.400" r=".6" fill={INK} /><circle cx="13.200" cy="5.400" r=".6" fill={INK} /></>}
       </g>
     </svg>
   );

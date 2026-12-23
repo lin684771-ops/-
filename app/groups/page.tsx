@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { groups as mock } from "@/lib/data";
 import { useLive, fetchMeetups, toggleJoin, createMeetup, fetchMsgs, sendMsg, subscribeMsgs, Msg } from "@/lib/api";
@@ -7,6 +7,13 @@ import { supabase, supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { PageHead, Reveal, DataNote, Empty } from "@/components/ui";
 import { Meeple, Hourglass } from "@/components/art";
+
+function useNow() { const [n, setN] = useState<number | null>(null); useEffect(() => { setN(Date.now()); const i = setInterval(() => setN(Date.now()), 30000); return () => clearInterval(i); }, []); return n; }
+function fmt(ms: number, zh: boolean) {
+  if (ms <= 0) return zh ? "已開始" : "Started";
+  const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  return zh ? (d ? `${d} 天 ${h} 時` : h ? `${h} 時 ${mm} 分` : `${mm} 分鐘`) : (d ? `${d}d ${h}h` : h ? `${h}h ${mm}m` : `${mm}m`);
+}
 
 function Chat({ id, live }: { id: number; live: boolean }) {
   const [msgs, setMsgs] = useState<Msg[]>([]); const [txt, setTxt] = useState("");
@@ -32,6 +39,7 @@ export default function Groups() {
   const [q, setQ] = useState(""); const [onlyOpen, setOnlyOpen] = useState(false); const [online, setOnline] = useState(false);
   const [form, setForm] = useState(false); const [f, setF] = useState({ game: "", place: "", at: "", seats: 4 }); const [msg, setMsg] = useState("");
   const [signed, setSigned] = useState<boolean | null>(null);
+  const now = useNow(); const base = useRef<number | null>(null); if (now && base.current === null) base.current = now;
   useEffect(() => { if (supabaseReady) supabase.auth.getUser().then(({ data }) => setSigned(!!data.user)); }, []);
 
   const list = groups.filter((g: any) => (L(g.game) + L(g.place)).toLowerCase().includes(q.toLowerCase()) && (!onlyOpen || g.joined < g.seats) && (!online || /線上|Online/.test(L(g.place))));
@@ -67,13 +75,18 @@ export default function Groups() {
 
         {!list.length ? <Empty /> : list.map((g: any, i: number) => {
           const me = live ? !!g.mine : joined.includes(g.id); const n = live ? g.joined : g.joined + (me ? 1 : 0);
-          const full = n >= g.seats && !me;
+          const full = n >= g.seats && !me; const seatsLeft = Math.max(0, g.seats - n);
+          const startMs = g.startsAt ? new Date(g.startsAt).getTime() : g.inHours != null && base.current ? base.current + g.inHours * 3600000 : null; const left = startMs && now ? startMs - now : null;
           return (
             <Reveal key={g.id} delay={i * .06}>
               <div className="card flex flex-wrap items-center gap-4 p-4 sm:gap-5 sm:p-6">
                 <div className="display grid h-20 w-20 place-items-center rounded-2xl bg-dice text-3xl font-bold text-white">{g.when.slice(3, 5)}<small className="text-xs">/{g.when.slice(0, 2)}</small></div>
                 <div className="min-w-[200px] flex-1"><h3 className="display text-3xl font-bold">{L(g.game)}</h3>
-                  <p className="text-muted">📍 {L(g.place)} · <Hourglass size={12} className="inline" /> {g.when.slice(6)} · {t("host")}：{g.host}</p>
+                  <p className="text-muted">📍 {L(g.place)} · {g.when.slice(6)} · {t("host")}：{g.host}</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    {left !== null && <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${left < 86400000 && left > 0 ? "bg-dice text-ink" : "bg-line"}`}><Hourglass size={14} />{left > 0 ? (lang === "zh" ? "還有 " : "in ") : ""}{fmt(left, lang === "zh")}</span>}
+                    <span className={`rounded-full px-3 py-1 text-sm font-bold ${full ? "bg-line text-muted" : seatsLeft <= 1 ? "bg-[#E8564A] text-white" : "bg-gold text-ink"}`}>{full ? (lang === "zh" ? "已額滿" : "Full") : lang === "zh" ? `剩 ${seatsLeft} 名額` : `${seatsLeft} left`}</span>
+                  </div>
                   <div className="mt-2 flex gap-1">{Array.from({ length: g.seats }).map((_, k) => <motion.span key={k} animate={{ scale: k === n - 1 && me ? [1, 1.5, 1] : 1, y: k === n - 1 && me ? [0, -8, 0] : 0 }}><Meeple size={26} face={false} color={k < n ? "#F2C14E" : "rgba(143,166,201,.3)"} /></motion.span>)}</div></div>
                 <div className="flex flex-col gap-2">
                   <button disabled={full} onClick={() => live ? toggleJoin(g.id, me).then(reload) : setJoined(me ? joined.filter((x) => x !== g.id) : [...joined, g.id])} className={`btn ${me ? "btn-gold" : "btn-red"} disabled:opacity-50`}>{me ? `✓ ${t("joined")}` : full ? (lang === "zh" ? "已額滿" : "Full") : t("join")}</button>
