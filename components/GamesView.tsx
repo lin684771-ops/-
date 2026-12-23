@@ -5,7 +5,7 @@ import { Game, tags } from "@/lib/data";
 import { useGames } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import SectionTabs from "@/components/SectionTabs";
-import { GameCard, PageHead, DataNote, Empty, Skeleton, SortChips, FilterPanel, Row } from "@/components/ui";
+import { GameCard, PageHead, DataNote, Empty, Skeleton, SortChips, FilterPanel, Row, AddButton } from "@/components/ui";
 import { useMarks } from "@/lib/marks";
 
 export default function GamesView({ initial, live: initialLive }: { initial: Game[]; live: boolean }) {
@@ -20,6 +20,7 @@ export default function GamesView({ initial, live: initialLive }: { initial: Gam
     <>
       <PageHead title={t("nav.games")} note={<DataNote live={live || initialLive} loading={loading} />} />
       <SectionTabs set="lib" />
+      <AddButton href="/create?type=game" />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <FilterPanel count={sel.length + (sort !== "default" ? 1 : 0)}>
           <Row label={t("filterTags")}><button className={`chip ${!sel.length ? "on" : ""}`} onClick={() => setSel([])}>{t("all")}</button>

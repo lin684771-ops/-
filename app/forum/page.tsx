@@ -5,7 +5,7 @@ import { posts as mock, boards } from "@/lib/data";
 import { useLive, fetchThreads, createPost, fetchReplies, postReply, likePost, Thread } from "@/lib/api";
 import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
-import { DataNote, TimeChips, TimeRange, inRange, FilterPanel, Row } from "@/components/ui";
+import { AddButton, DataNote, TimeChips, TimeRange, inRange, FilterPanel, Row } from "@/components/ui";
 import { Meeple } from "@/components/art";
 
 const fallback: Thread[] = mock.map((p) => ({ id: p.id, board: p.board, title: p.title.zh, user: p.user, replies: p.replies, likes: p.likes }));
@@ -45,7 +45,7 @@ export default function Forum() {
         <div className="flex items-center gap-3">
           <h1 className="display flex-1 text-3xl font-bold sm:text-4xl">{zh ? "討論社區" : "Community"}</h1>
           <DataNote live={live} loading={loading} />
-          <button onClick={() => setCompose(true)} className="btn btn-gold !px-4 !py-2 text-sm whitespace-nowrap">✏️ {zh ? "發文" : "Post"}</button>
+          <AddButton onClick={() => setCompose(true)} label={zh ? "發文" : "Post"} />
         </div>
         <div className="card mt-4 flex items-center gap-2 px-4 py-2.5"><span>🔍</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={zh ? "搜尋貼文、作者、看板…" : "Search posts, people, boards…"} className="flex-1 bg-transparent outline-none" />{q && <button onClick={() => setQ("")} className="text-muted">✕</button>}</div>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">{boards.map((b) => <button key={b} className={`chip whitespace-nowrap ${board === b ? "on" : ""}`} onClick={() => setBoard(b)}>{tx(b)}</button>)}</div>

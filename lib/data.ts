@@ -139,6 +139,7 @@ export const baseStats: Record<string, { likes: number; favs: number; views: num
   "game:gloomhaven": { likes: 150, favs: 380, views: 2500 }, "game:dixit": { likes: 230, favs: 120, views: 2900 },
   "game:script-m1": { likes: 120, favs: 90, views: 1500 }, "game:script-m2": { likes: 210, favs: 160, views: 2400 }, "game:script-m3": { likes: 80, favs: 60, views: 900 }, "game:script-m4": { likes: 60, favs: 40, views: 700 },
   "game:script-t1": { likes: 95, favs: 110, views: 1300 }, "game:script-t2": { likes: 70, favs: 85, views: 800 }, "game:script-t3": { likes: 55, favs: 50, views: 600 },
+  "game:pnp-1": { likes: 140, favs: 130, views: 2100 }, "game:pnp-2": { likes: 90, favs: 70, views: 1200 }, "game:pnp-3": { likes: 60, favs: 55, views: 900 }, "game:pnp-4": { likes: 170, favs: 200, views: 2800 }, "game:pnp-5": { likes: 100, favs: 120, views: 1700 },
   "venue:1": { likes: 88, favs: 120, views: 1800 }, "venue:2": { likes: 140, favs: 70, views: 2600 },
   "venue:3": { likes: 95, favs: 110, views: 1400 }, "venue:4": { likes: 60, favs: 45, views: 900 },
 };

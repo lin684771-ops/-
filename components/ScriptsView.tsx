@@ -3,7 +3,8 @@ import { useState } from "react";
 import { scripts } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { useMarks } from "@/lib/marks";
-import { PageHead, Reveal, Tilt, MarkButtons, FilterPanel, Row, SortChips, TimeChips, TimeRange, inRange } from "./ui";
+import { useApproved } from "@/lib/api";
+import { PageHead, AddButton, Reveal, Tilt, MarkButtons, FilterPanel, Row, SortChips, TimeChips, TimeRange, inRange } from "./ui";
 import SectionTabs from "./SectionTabs";
 
 export default function ScriptsView({ kind }: { kind: "murder" | "trpg" }) {
@@ -11,7 +12,8 @@ export default function ScriptsView({ kind }: { kind: "murder" | "trpg" }) {
   const { stat } = useMarks();
   const [q, setQ] = useState(""); const [price, setPrice] = useState<"" | "free" | "paid">(""); const [sort, setSort] = useState("default");
   const [range, setRange] = useState<TimeRange>("all"); const [diff, setDiff] = useState(0); const [tag, setTag] = useState("");
-  const all = scripts.filter((s) => s.kind === kind); const tags = [...new Set(all.flatMap((s) => s.tags))];
+  const extra = useApproved(kind).map((x) => ({ id: "s" + x.id, kind, name: { zh: x.title, en: x.title }, players: String(x.data.players ?? "?"), duration: +x.data.duration || 120, difficulty: +x.data.difficulty || 2, price: +x.data.price || 0, author: "投稿", url: String(x.data.url ?? "#"), emoji: kind === "murder" ? "📜" : "🎲", color: "#6C8CF0", ageDays: 0, tags: (x.data.tags ?? []) as string[] }));
+  const all = [...extra, ...scripts.filter((s) => s.kind === kind)]; const tags = [...new Set(all.flatMap((s) => s.tags))];
   const list = all.filter((s) => (L(s.name) + s.tags.join("")).toLowerCase().includes(q.toLowerCase()) && (!price || (price === "free" ? s.price === 0 : s.price > 0)) && (!diff || s.difficulty === diff) && (!tag || s.tags.includes(tag)) && inRange(s.ageDays, range))
     .sort((a, b) => (sort === "default" ? 0 : stat("game", "script-" + b.id)[sort as "likes" | "favs" | "views"] - stat("game", "script-" + a.id)[sort as "likes" | "favs" | "views"]));
   const n = [price, diff, tag, range !== "all", sort !== "default"].filter(Boolean).length;
@@ -19,6 +21,7 @@ export default function ScriptsView({ kind }: { kind: "murder" | "trpg" }) {
     <>
       <PageHead title={kind === "murder" ? (zh ? "劇本殺劇本" : "Murder-mystery Scripts") : (zh ? "TRPG 劇本" : "TRPG Scenarios")} sub={zh ? "免費與付費劇本資訊，購買／下載連到作者的外部頁面。" : "Free & paid scripts — links go to the author's page."} />
       <SectionTabs set="lib" />
+      <AddButton href={`/create?type=${kind}`} />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <div className="card mb-3 flex items-center gap-2 px-4 py-2.5"><span>🔍</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={zh ? "搜尋劇本名稱或標籤…" : "Search…"} className="flex-1 bg-transparent outline-none" /></div>
         <FilterPanel count={n}>

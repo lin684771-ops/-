@@ -131,3 +131,11 @@ export function FilterPanel({ count = 0, children, right }: { count?: number; ch
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return <div className="flex flex-wrap items-center gap-2"><span className="w-14 shrink-0 text-sm text-muted">{label}</span>{children}</div>;
 }
+
+/** 全站統一的「新增」按鈕：固定在選單列下方右上角 */
+export function AddButton({ href, onClick, label }: { href?: string; onClick?: () => void; label?: string }) {
+  const { lang } = useI18n();
+  const cls = "fixed right-4 top-[72px] z-[55] inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-ink bg-gold px-4 text-sm font-bold text-ink shadow-[0_4px_0_#1B1230] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 sm:right-6";
+  const txt = <>＋ {label ?? (lang === "zh" ? "新增" : "Add")}</>;
+  return href ? <Link href={href} className={cls}>{txt}</Link> : <button onClick={onClick} className={cls}>{txt}</button>;
+}

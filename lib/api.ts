@@ -152,3 +152,25 @@ export function subscribeMsgs(meetupId: number, cb: () => void) {
   const ch = supabase.channel(`meetup-${meetupId}`).on("postgres_changes", { event: "INSERT", schema: "public", table: "meetup_messages", filter: `meetup_id=eq.${meetupId}` }, cb).subscribe();
   return () => { supabase.removeChannel(ch); };
 }
+
+// ---------- creator submissions ----------
+export type SubType = "game" | "murder" | "trpg" | "pnp" | "gear";
+export type Submission = { id: number; type: SubType; title: string; data: Record<string, any>; status: "pending" | "approved" | "rejected"; note?: string };
+export async function submitWork(type: SubType, title: string, data: Record<string, any>) {
+  if (!(await needLogin())) return false;
+  return !(await supabase.from("submissions").insert({ type, title, data })).error;
+}
+export const fetchApproved = async (type: SubType): Promise<Submission[] | null> => {
+  const r = await supabase.from("submissions").select("id,type,title,data,status").eq("type", type).eq("status", "approved").order("id", { ascending: false });
+  return r.error ? null : (r.data as Submission[]);
+};
+export const fetchMySubmissions = async (): Promise<Submission[] | null> => {
+  const { data: u } = await supabase.auth.getUser(); if (!u.user) return null;
+  const r = await supabase.from("submissions").select("id,type,title,data,status,note").eq("user_id", u.user.id).order("id", { ascending: false });
+  return r.error ? null : (r.data as Submission[]);
+};
+export function useApproved(type: SubType) {
+  const [rows, setRows] = useState<Submission[]>([]);
+  useEffect(() => { if (supabaseReady) fetchApproved(type).then((d) => d && setRows(d)); }, [type]);
+  return rows;
+}

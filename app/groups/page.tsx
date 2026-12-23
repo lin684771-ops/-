@@ -5,7 +5,7 @@ import { groups as mock } from "@/lib/data";
 import { useLive, fetchMeetups, toggleJoin, createMeetup, fetchMsgs, sendMsg, subscribeMsgs, Msg } from "@/lib/api";
 import { supabase, supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
-import { PageHead, Reveal, DataNote, Empty, FilterPanel } from "@/components/ui";
+import { AddButton, PageHead, Reveal, DataNote, Empty, FilterPanel } from "@/components/ui";
 import { Meeple, Hourglass } from "@/components/art";
 
 const REGIONS = ["台北", "新北", "桃園", "台中", "台南", "高雄", "線上"];
@@ -65,11 +65,11 @@ export default function Groups() {
   return (
     <>
       <PageHead title={lang === "zh" ? "活動・揪團" : "Events & Meetups"} sub={lang === "zh" ? "揪人玩一局，或參加桌遊市集、設計工作坊、比賽等活動。" : "Find a game night, or join markets, workshops and tournaments."} note={<DataNote live={live} loading={loading} />} />
+      <AddButton onClick={() => setForm(!form)} label={lang === "zh" ? "發起" : "New"} />
       <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={lang === "zh" ? "搜尋遊戲或地點…" : "Search game or place…"} className="card min-w-[160px] flex-1 bg-transparent px-4 py-2.5 outline-none focus:border-gold" />
           <button className={`chip ${onlyOpen ? "on" : ""}`} onClick={() => setOnlyOpen(!onlyOpen)}>{lang === "zh" ? "還有空位" : "Open seats"}</button>
-          <button className="btn btn-red !px-4 !py-2 text-sm" onClick={() => setForm(!form)}>＋ {lang === "zh" ? "發起" : "New"}</button>
         </div>
 
         <div className="flex gap-2">{([["", "全部", "All"], ["play", "揪團", "Meetups"], ["event", "活動", "Events"]] as const).map(([v, zt, en]) => <button key={v} className={`chip ${mode === v ? "on" : ""}`} onClick={() => setMode(v)}>{lang === "zh" ? zt : en}</button>)}</div>
