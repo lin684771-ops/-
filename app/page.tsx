@@ -7,7 +7,7 @@ import { useMarks } from "@/lib/marks";
 import { GameCard, Reveal } from "@/components/ui";
 import Board from "@/components/Board";
 
-const quick: [string, string, string, string][] = [["/games", "找桌遊", "Find games", "#F28C38"], ["/groups", "找人揪團", "Join a meetup", "#E8708A"], ["/learn", "學規則", "Learn rules", "#3FA7A0"], ["/table", "桌遊助手", "Game helper", "#6C8CF0"], ["/hosts", "預約主持人", "Book a host", "#F2C14E"]];
+const quick: [string, string, string, string][] = [["/games", "桌遊與劇本", "Games & scripts", "#F28C38"], ["/groups", "活動・揪團", "Events", "#E8708A"], ["/learn", "學規則", "Learn rules", "#3FA7A0"], ["/table", "桌遊助手", "Game helper", "#6C8CF0"], ["/hosts", "預約主持人", "Book a host", "#F2C14E"]];
 
 export default function Home() {
   const { t, lang } = useI18n();
@@ -44,10 +44,6 @@ export default function Home() {
           <p className="mb-1 mt-3 text-xs text-muted">{zh ? "熱門桌遊（瀏覽最高）" : "Games (most viewed)"}</p>
           <div className="flex flex-wrap gap-2">{hotGames.map((g, i) => <Link key={g.id} href={`/games/${g.id}`} className="chip on">{i + 1}. {L(g.name)}</Link>)}</div>
         </div></Reveal>
-      </section>
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-5 sm:pt-20">
-        <Reveal><div className="mb-8 flex items-end justify-between"><h2 className="display text-3xl font-bold sm:text-5xl">{t("hot")}</h2><Link href="/games" className="underline">{t("more")}</Link></div></Reveal>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{games.slice(0, 3).map((g, i) => <Reveal key={g.id} delay={i * .06}><GameCard g={g} /></Reveal>)}</div>
       </section>
     </>
   );

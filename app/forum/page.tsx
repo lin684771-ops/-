@@ -5,7 +5,7 @@ import { posts as mock, boards } from "@/lib/data";
 import { useLive, fetchThreads, createPost, fetchReplies, postReply, likePost, Thread } from "@/lib/api";
 import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
-import { DataNote, TimeChips, TimeRange, inRange } from "@/components/ui";
+import { DataNote, TimeChips, TimeRange, inRange, FilterPanel, Row } from "@/components/ui";
 import { Meeple } from "@/components/art";
 
 const fallback: Thread[] = mock.map((p) => ({ id: p.id, board: p.board, title: p.title.zh, user: p.user, replies: p.replies, likes: p.likes }));
@@ -25,7 +25,7 @@ function Replies({ id, live }: { id: number; live: boolean }) {
 }
 
 export default function Forum() {
-  const { lang } = useI18n(); const zh = lang === "zh";
+  const { lang, tx } = useI18n(); const zh = lang === "zh";
   const { data: threads, live, loading, reload } = useLive<Thread[]>(fetchThreads, fallback);
   const [board, setBoard] = useState("全部"); const [open, setOpen] = useState<number | null>(null);
   const [q, setQ] = useState(""); const [range, setRange] = useState<TimeRange>("all"); const [sort, setSort] = useState<"new" | "hot">("new");
@@ -48,9 +48,11 @@ export default function Forum() {
           <button onClick={() => setCompose(true)} className="btn btn-gold !px-4 !py-2 text-sm whitespace-nowrap">✏️ {zh ? "發文" : "Post"}</button>
         </div>
         <div className="card mt-4 flex items-center gap-2 px-4 py-2.5"><span>🔍</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={zh ? "搜尋貼文、作者、看板…" : "Search posts, people, boards…"} className="flex-1 bg-transparent outline-none" />{q && <button onClick={() => setQ("")} className="text-muted">✕</button>}</div>
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">{boards.map((b) => <button key={b} className={`chip whitespace-nowrap ${board === b ? "on" : ""}`} onClick={() => setBoard(b)}>{b}</button>)}</div>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2"><TimeChips value={range} onChange={setRange} />
-          <div className="flex gap-2"><button className={`chip ${sort === "new" ? "on" : ""}`} onClick={() => setSort("new")}>{zh ? "最新" : "New"}</button><button className={`chip ${sort === "hot" ? "on" : ""}`} onClick={() => setSort("hot")}>{zh ? "熱門" : "Hot"}</button></div></div>
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">{boards.map((b) => <button key={b} className={`chip whitespace-nowrap ${board === b ? "on" : ""}`} onClick={() => setBoard(b)}>{tx(b)}</button>)}</div>
+        <div className="mt-2"><FilterPanel count={(range !== "all" ? 1 : 0) + (sort !== "new" ? 1 : 0)}>
+          <TimeChips value={range} onChange={setRange} />
+          <Row label={zh ? "排序" : "Sort"}><button className={`chip ${sort === "new" ? "on" : ""}`} onClick={() => setSort("new")}>{zh ? "最新" : "New"}</button><button className={`chip ${sort === "hot" ? "on" : ""}`} onClick={() => setSort("hot")}>{zh ? "熱門" : "Hot"}</button></Row>
+        </FilterPanel></div>
       </div>
 
       <AnimatePresence>{compose && (
@@ -73,11 +75,11 @@ export default function Forum() {
               <div className="flex gap-3">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-line"><Meeple size={26} color={["#F28C38", "#3FA7A0", "#6C8CF0", "#E8708A", "#F2C14E"][p.id % 5]} /></div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 text-sm"><b>{p.user}</b><span className="rounded-full border border-line px-2 text-xs text-muted">{p.board}</span>{p.ageDays != null && <span className="text-xs text-muted">{p.ageDays === 0 ? (zh ? "今天" : "today") : zh ? `${p.ageDays} 天前` : `${p.ageDays}d`}</span>}</div>
+                  <div className="flex items-center gap-2 text-sm"><b>{p.user}</b><span className="rounded-full border border-line px-2 text-xs text-muted">{tx(p.board)}</span>{p.ageDays != null && <span className="text-xs text-muted">{p.ageDays === 0 ? (zh ? "今天" : "today") : zh ? `${p.ageDays} 天前` : `${p.ageDays}d`}</span>}</div>
                   <p className="mt-1 break-words text-[17px] leading-snug">{p.title}</p>
                   <div className="mt-2 flex gap-5 text-sm text-muted">
-                    <motion.button whileTap={{ scale: 1.4 }} onClick={() => like(p)} className="hover:text-gold">{liked ? "❤️" : "🤍"} {p.likes + (liked ? 1 : 0)}</motion.button>
-                    <button onClick={() => setOpen(open === p.id ? null : p.id)} className="hover:text-gold">💬 {p.replies}</button>
+                    <motion.button whileTap={{ scale: 1.4 }} onClick={() => like(p)} className="min-h-[36px] pr-2 hover:text-gold">{liked ? "❤️" : "🤍"} {p.likes + (liked ? 1 : 0)}</motion.button>
+                    <button onClick={() => setOpen(open === p.id ? null : p.id)} className="min-h-[36px] pr-2 hover:text-gold">💬 {p.replies}</button>
                   </div>
                 </div>
               </div>

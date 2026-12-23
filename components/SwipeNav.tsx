@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const order = ["/", "/games", "/forum", "/groups", "/table"];
-const family: Record<string, string[]> = { "/games": ["/games", "/new", "/pnp", "/gear", "/favorites"], "/table": ["/table", "/dice", "/score", "/voice"] };
+const family: Record<string, string[]> = { "/games": ["/games", "/murder", "/trpg", "/new", "/pnp", "/gear", "/favorites"], "/table": ["/table", "/dice", "/score", "/voice"] };
 const idxOf = (p: string) => order.findIndex((h) => (h === "/" ? p === "/" : p.startsWith(h) || (family[h] ?? []).some((x) => p.startsWith(x))));
 
 /** 手機左右滑動切換底部 5 個主分頁；橫向捲動區、輸入框、地圖/彈窗開啟時不觸發 */

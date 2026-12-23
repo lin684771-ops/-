@@ -4,6 +4,13 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 export type Lang = "zh" | "en";
 export type Bi = { zh: string; en: string };
 
+const TX: Record<string, string> = {
+  策略: "Strategy", 家庭: "Family", 合作: "Co-op", 派對: "Party", 推理: "Deduction", 古風: "Period", 還原: "Reconstruct", 恐怖: "Horror", 情感: "Emotional", 新手: "Beginner", 調查: "Investigation", 戰鬥: "Combat", 克蘇魯: "Cthulhu",
+  全部: "All", 新手討論: "Newbies", 規則問答: "Rules Q&A", 自製遊戲: "Homebrew", 二手交易: "Marketplace", 新品: "New", 活動: "Events", 評測: "Reviews", 產業: "Industry",
+  台北: "Taipei", 新北: "New Taipei", 桃園: "Taoyuan", 台中: "Taichung", 台南: "Tainan", 高雄: "Kaohsiung", 線上: "Online",
+  桌遊: "Board game", 劇本殺: "Murder mystery", 小遊戲: "Mini game", 桌遊市集: "Market", 設計工作坊: "Workshop", 比賽: "Tournament", 展覽: "Expo", 講座: "Talk",
+  擴充: "Expansion", 列印: "Print", 詞庫: "Word pack", 收納: "Storage", 棋子配件: "Tokens", 牌套: "Sleeves", 桌墊: "Playmat", "3D 列印": "3D printed", 整款: "Full game", 雙人: "2 players", 單人: "Solo", 骰子: "Dice",
+};
 const dict: Record<string, Bi> = {
   brand: { zh: "揪式桌遊", en: "JieShi Games" },
   "nav.home": { zh: "首頁", en: "Home" },
@@ -12,12 +19,12 @@ const dict: Record<string, Bi> = {
   "nav.venues": { zh: "桌遊店", en: "Stores" },
   "nav.dir": { zh: "人與作品", en: "Directory" },
   "nav.pnp": { zh: "PnP 設計", en: "PnP Lab" },
-  "nav.games": { zh: "桌遊", en: "Games" },
+  "nav.games": { zh: "桌遊資訊", en: "Board Games" },
   "nav.news": { zh: "新聞", en: "News" },
   "nav.learn": { zh: "教學", en: "Learn" },
   "nav.forum": { zh: "論壇", en: "Forum" },
   "nav.fund": { zh: "募資", en: "Crowdfund" },
-  "nav.groups": { zh: "揪團", en: "Meetups" },
+  "nav.groups": { zh: "活動", en: "Events" },
   "nav.tools": { zh: "工具", en: "Tools" },
   "nav.story": { zh: "劇本", en: "Stories" },
   "nav.login": { zh: "入場", en: "Enter" },
@@ -62,8 +69,8 @@ const dict: Record<string, Bi> = {
   preview: { zh: "預覽版・資料為範例", en: "Preview · sample data" },
 };
 
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string; L: (b: Bi) => string }>({
-  lang: "zh", setLang: () => {}, t: (k) => k, L: (b) => b.zh,
+const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string; L: (b: Bi) => string; tx: (s: string) => string }>({
+  lang: "zh", setLang: () => {}, t: (k) => k, L: (b) => b.zh, tx: (s) => s,
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -74,6 +81,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = (l: Lang) => { setLangState(l); try { localStorage.setItem("lang", l); } catch {} document.documentElement.lang = l === "zh" ? "zh-Hant" : "en"; };
   const t = (k: string) => dict[k]?.[lang] ?? k;
   const L = (b: Bi) => b[lang];
-  return <Ctx.Provider value={{ lang, setLang, t, L }}>{children}</Ctx.Provider>;
+  const tx = (s: string) => (lang === "en" ? TX[s] ?? s : s);
+  return <Ctx.Provider value={{ lang, setLang, t, L, tx }}>{children}</Ctx.Provider>;
 }
 export const useI18n = () => useContext(Ctx);

@@ -61,6 +61,8 @@ export const groups = [
   { id: 1, game: b("卡坦島", "Catan"), place: b("台北・信義", "Taipei · Xinyi"), when: "12/06 14:00", kind: "桌遊", region: "台北", inHours: 5, seats: 4, joined: 3, host: "阿凱" },
   { id: 2, game: b("密碼領域", "Codenames"), place: b("台中・西區", "Taichung · West"), when: "12/07 19:00", kind: "桌遊", region: "台中", inHours: 52, seats: 8, joined: 5, host: "Momo" },
   { id: 3, game: b("幽港迷城", "Gloomhaven"), place: b("線上・語音", "Online · Voice"), when: "12/08 20:00", kind: "TRPG", region: "線上", inHours: 130, seats: 4, joined: 2, host: "小熊" },
+  { id: 4, game: b("秋季桌遊市集", "Autumn Board Game Market"), place: b("台北・華山", "Taipei · Huashan"), when: "12/14 11:00", kind: "桌遊市集", region: "台北", inHours: 200, seats: 120, joined: 64, host: "桌遊小舖" },
+  { id: 5, game: b("新手桌遊設計工作坊", "Board Game Design Workshop"), place: b("台中・西區", "Taichung · West"), when: "12/15 14:00", kind: "設計工作坊", region: "台中", inHours: 230, seats: 20, joined: 17, host: "Kira" },
 ];
 
 export const learn = {
@@ -135,6 +137,8 @@ export const baseStats: Record<string, { likes: number; favs: number; views: num
   "game:catan": { likes: 320, favs: 210, views: 5200 }, "game:pandemic": { likes: 180, favs: 260, views: 3100 },
   "game:codenames": { likes: 410, favs: 150, views: 6400 }, "game:wingspan": { likes: 290, favs: 340, views: 4300 },
   "game:gloomhaven": { likes: 150, favs: 380, views: 2500 }, "game:dixit": { likes: 230, favs: 120, views: 2900 },
+  "game:script-m1": { likes: 120, favs: 90, views: 1500 }, "game:script-m2": { likes: 210, favs: 160, views: 2400 }, "game:script-m3": { likes: 80, favs: 60, views: 900 }, "game:script-m4": { likes: 60, favs: 40, views: 700 },
+  "game:script-t1": { likes: 95, favs: 110, views: 1300 }, "game:script-t2": { likes: 70, favs: 85, views: 800 }, "game:script-t3": { likes: 55, favs: 50, views: 600 },
   "venue:1": { likes: 88, favs: 120, views: 1800 }, "venue:2": { likes: 140, favs: 70, views: 2600 },
   "venue:3": { likes: 95, favs: 110, views: 1400 }, "venue:4": { likes: 60, favs: 45, views: 900 },
 };
@@ -154,4 +158,14 @@ export const hosts = [
   { id: 3, name: "小熊", kind: "trpg", region: "線上", price: 500, rating: 4.7, sessions: 64, games: ["D&D 5e", "克蘇魯的呼喚"], slots: ["平日晚上", "週日下午"], bio: b("TRPG GM，新手團專長。", "TRPG GM, beginner-friendly campaigns.") },
   { id: 4, name: "Kira", kind: "teach", region: "高雄", price: 500, rating: 4.6, sessions: 41, games: ["密碼領域", "Dixit", "幽港迷城"], slots: ["週末全天"], bio: b("到店或外燴教學，適合公司活動。", "On-site teaching for events.") },
   { id: 5, name: "Lynn", kind: "murder", region: "台北", price: 450, rating: 4.9, sessions: 150, games: ["劇本殺：深海迷航", "劇本殺：校園怪談"], slots: ["平日晚上", "週末晚上"], bio: b("可帶領 6–8 人沉浸式劇本殺。", "Immersive murder mystery for 6–8.") },
+];
+
+export const scripts = [
+  { id: "m1", kind: "murder", name: b("雨夜山莊", "Rainy Night Manor"), players: "6", duration: 240, difficulty: 2, price: 0, author: "Momo", url: "https://example.com/", emoji: "🌧️", color: "#6C8CF0", ageDays: 6, tags: ["推理", "古風"] },
+  { id: "m2", kind: "murder", name: b("民國謎案", "Republic Mystery"), players: "7", duration: 300, difficulty: 3, price: 480, author: "Lynn", url: "https://example.com/", emoji: "🎩", color: "#E8708A", ageDays: 20, tags: ["推理", "還原"] },
+  { id: "m3", kind: "murder", name: b("深海迷航", "Lost in the Deep"), players: "5", duration: 210, difficulty: 2, price: 360, author: "Lynn", url: "https://example.com/", emoji: "🐙", color: "#2FA39A", ageDays: 90, tags: ["恐怖", "情感"] },
+  { id: "m4", kind: "murder", name: b("校園怪談", "Campus Ghost Story"), players: "6", duration: 180, difficulty: 1, price: 0, author: "阿凱", url: "https://example.com/", emoji: "🏫", color: "#F2C14E", ageDays: 400, tags: ["新手", "恐怖"] },
+  { id: "t1", kind: "trpg", name: b("新手村的第一夜", "First Night in Starter Village"), players: "3–5", duration: 180, difficulty: 1, price: 0, author: "小熊", url: "https://example.com/", emoji: "🏕️", color: "#F28C38", ageDays: 3, tags: ["D&D 5e", "新手"] },
+  { id: "t2", kind: "trpg", name: b("霧港的低語", "Whispers of Fog Harbor"), players: "4", duration: 240, difficulty: 3, price: 320, author: "小熊", url: "https://example.com/", emoji: "⚓", color: "#9B7BE8", ageDays: 45, tags: ["克蘇魯", "調查"] },
+  { id: "t3", kind: "trpg", name: b("龍脈之戰（單元劇）", "Dragon Vein (one-shot)"), players: "4–6", duration: 210, difficulty: 2, price: 150, author: "Kira", url: "https://example.com/", emoji: "🐉", color: "#D7863D", ageDays: 150, tags: ["D&D 5e", "戰鬥"] },
 ];

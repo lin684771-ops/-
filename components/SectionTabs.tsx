@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
 
 const sets = {
-  lib: [["/games", "桌遊", "Games"], ["/new", "新作與募資", "New & Funding"], ["/pnp", "PnP", "PnP"], ["/gear", "配件", "Gear"], ["/favorites", "我的收藏", "Saved"]],
+  lib: [["/games", "桌遊", "Games"], ["/murder", "劇本殺", "Murder"], ["/trpg", "TRPG", "TRPG"], ["/new", "新作與募資", "New & Funding"], ["/pnp", "PnP", "PnP"], ["/gear", "配件", "Gear"], ["/favorites", "我的收藏", "Saved"]],
   find: [["/venues", "桌遊店", "Stores"], ["/hosts", "主持人預約", "Book a host"]],
 } as const;
 export default function SectionTabs({ set }: { set: keyof typeof sets }) {

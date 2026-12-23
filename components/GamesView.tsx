@@ -5,11 +5,11 @@ import { Game, tags } from "@/lib/data";
 import { useGames } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import SectionTabs from "@/components/SectionTabs";
-import { GameCard, PageHead, DataNote, Empty, Skeleton, SortChips } from "@/components/ui";
+import { GameCard, PageHead, DataNote, Empty, Skeleton, SortChips, FilterPanel, Row } from "@/components/ui";
 import { useMarks } from "@/lib/marks";
 
 export default function GamesView({ initial, live: initialLive }: { initial: Game[]; live: boolean }) {
-  const { t } = useI18n();
+  const { t, tx } = useI18n();
   const { games, live, loading } = useGames(initialLive ? initial : undefined);
   const [sel, setSel] = useState<string[]>([]);
   const [sort, setSort] = useState("default");
@@ -21,12 +21,11 @@ export default function GamesView({ initial, live: initialLive }: { initial: Gam
       <PageHead title={t("nav.games")} note={<DataNote live={live || initialLive} loading={loading} />} />
       <SectionTabs set="lib" />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
-        <div className="mb-8 flex flex-wrap items-center gap-2">
-          <span className="mr-2 text-sm text-muted">{t("filterTags")}</span>
-          <button className={`chip ${!sel.length ? "on" : ""}`} onClick={() => setSel([])}>{t("all")}</button>
-          {tags.map((x) => <button key={x} className={`chip ${sel.includes(x) ? "on" : ""}`} onClick={() => toggle(x)}>#{x}</button>)}
-        </div>
-        <div className="-mt-4 mb-6"><SortChips value={sort} onChange={setSort} /></div>
+        <FilterPanel count={sel.length + (sort !== "default" ? 1 : 0)}>
+          <Row label={t("filterTags")}><button className={`chip ${!sel.length ? "on" : ""}`} onClick={() => setSel([])}>{t("all")}</button>
+            {tags.map((x) => <button key={x} className={`chip ${sel.includes(x) ? "on" : ""}`} onClick={() => toggle(x)}>#{tx(x)}</button>)}</Row>
+          <SortChips value={sort} onChange={setSort} />
+        </FilterPanel>
         {loading && !games.length ? <Skeleton /> : !list.length ? <Empty /> : (
           <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence>{list.map((g) => <motion.div layout key={g.id} initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9 }}><GameCard g={g} /></motion.div>)}</AnimatePresence>

@@ -10,9 +10,9 @@ export default function Login() {
     if (!supabaseReady) return setMsg("Supabase key 尚未設定 / not configured");
     const { error } = signUp ? await supabase.auth.signUp({ email, password: pw }) : await supabase.auth.signInWithPassword({ email, password: pw });
     setMsg(error ? error.message : signUp ? "請至信箱確認 / check your email" : "✓");
-    if (!error && !signUp) location.href = "/";
+    const next = new URLSearchParams(location.search).get("next"); if (!error && !signUp) location.href = next && next.startsWith("/") ? next : "/";
   };
-  const google = () => supabaseReady && supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin } });
+  const google = () => supabaseReady && supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + (new URLSearchParams(location.search).get("next") ?? "") } });
   return (
     <div className="grid min-h-[70vh] place-items-center px-5">
       <motion.form initial={{ opacity: 0, y: 40, rotateX: 20 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} onSubmit={(e) => { e.preventDefault(); submit(false); }} className="card w-full max-w-md space-y-4 p-8">

@@ -33,7 +33,7 @@ export async function fetchComments(gameId: string): Promise<Cmt[] | null> {
   const mine = u.user ? (await supabase.from("comment_likes").select("comment_id").eq("user_id", u.user.id)).data ?? [] : [];
   return (c.data ?? []).map((x) => ({ id: x.id, user: x.user_name, text: x.body, likes: Number(x.likes), liked: mine.some((m) => m.comment_id === x.id), time: new Date(x.created_at).toLocaleDateString() }));
 }
-export const needLogin = async () => { const { data } = await supabase.auth.getUser(); if (!data.user) { location.href = "/login"; return null; } return data.user; };
+export const needLogin = async () => { const { data } = await supabase.auth.getUser(); if (!data.user) { location.href = "/login?next=" + encodeURIComponent(location.pathname); return null; } return data.user; };
 export async function postComment(gameId: string, body: string) { if (!(await needLogin())) return false; return !(await supabase.from("comments").insert({ game_id: gameId, body })).error; }
 export async function toggleLike(id: number, liked: boolean) { const u = await needLogin(); if (!u) return; liked ? await supabase.from("comment_likes").delete().match({ comment_id: id, user_id: u.id }) : await supabase.from("comment_likes").insert({ comment_id: id }); }
 export async function rateGame(gameId: string, stars: number) { if (!(await needLogin())) return; await supabase.from("ratings").upsert({ game_id: gameId, stars }); }

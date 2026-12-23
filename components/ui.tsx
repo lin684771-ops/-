@@ -1,7 +1,7 @@
 "use client";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
-import { ReactNode, useRef } from "react";
+import { ReactNode, useRef, useState } from "react";
 import { Game } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { Meeple } from "./art";
@@ -110,4 +110,24 @@ export function TimeChips({ value, onChange }: { value: TimeRange; onChange: (v:
   const { lang } = useI18n();
   const o: [TimeRange, string, string][] = [["week", "最近一週", "Past week"], ["month", "最近一個月", "Past month"], ["year", "最近一年", "Past year"], ["all", "有史以來", "All time"]];
   return <div className="flex flex-wrap items-center gap-2"><span className="mr-1 text-sm text-muted">{lang === "zh" ? "時間" : "Time"}</span>{o.map(([v, zh, en]) => <button key={v} className={`chip ${value === v ? "on" : ""}`} onClick={() => onChange(v)}>{lang === "zh" ? zh : en}</button>)}</div>;
+}
+
+/** 預設收合的篩選面板，避免佔版面 */
+export function FilterPanel({ count = 0, children, right }: { count?: number; children: ReactNode; right?: ReactNode }) {
+  const [open, setOpen] = useState(false); const { lang } = useI18n();
+  return (
+    <div className="mb-5">
+      <div className="flex items-center gap-2">
+        <button onClick={() => setOpen(!open)} aria-expanded={open} className={`chip ${open || count ? "on" : ""}`}>⚙ {lang === "zh" ? "篩選" : "Filters"}{count ? ` (${count})` : ""} {open ? "▴" : "▾"}</button>
+        {right}
+      </div>
+      <AnimatePresence initial={false}>{open && (
+        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+          <div className="card mt-3 space-y-4 p-4">{children}</div>
+        </motion.div>)}</AnimatePresence>
+    </div>
+  );
+}
+export function Row({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-2"><span className="w-14 shrink-0 text-sm text-muted">{label}</span>{children}</div>;
 }

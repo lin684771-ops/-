@@ -34,8 +34,8 @@ export default function Nav() {
             <motion.span whileHover={{ rotate: [0, -12, 12, 0], y: -3 }} className="grid h-9 w-9 place-items-center"><Meeple size={34} /></motion.span>{t("brand")}
           </Link>
           <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="primary">
-            {([["/", "起點", "Home"], ["/games", "桌遊", "Games"], ["/forum", "社區", "Community"], ["/groups", "揪團", "Meetups"], ["/venues", "找店找人", "Find"], ["/table", "桌遊助手", "Helper"]] as const).map(([h, zt, en]) => {
-              const on = h === "/" ? path === "/" : h === "/games" ? /^\/(games|new|pnp|gear|favorites)/.test(path) : h === "/venues" ? /^\/(venues|hosts|directory)/.test(path) : path.startsWith(h);
+            {([["/", "起點", "Home"], ["/games", "資訊", "Info"], ["/forum", "社區", "Community"], ["/groups", "活動", "Events"], ["/venues", "找店找人", "Find"], ["/table", "桌遊助手", "Helper"]] as const).map(([h, zt, en]) => {
+              const on = h === "/" ? path === "/" : h === "/games" ? /^\/(games|murder|trpg|new|pnp|gear|favorites)/.test(path) : h === "/venues" ? /^\/(venues|hosts|directory)/.test(path) : path.startsWith(h);
               return <Link key={h} href={h} aria-current={on ? "page" : undefined} className={`relative rounded-full px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 hover:bg-line hover:text-gold ${on ? "bg-gold text-ink hover:!bg-gold hover:!text-ink" : "text-muted"}`}>{lang === "zh" ? zt : en}{((h === "/forum" && dots.forum) || (h === "/groups" && dots.groups)) && <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-[#FF3B30]" />}{on && <motion.span layoutId="navdot" className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold" />}</Link>;
             })}
           </nav>
@@ -45,7 +45,7 @@ export default function Nav() {
             <button onClick={() => setLang(lang === "zh" ? "en" : "zh")} className="chip">{lang === "zh" ? "EN" : "中"}</button>
             <button onClick={() => setLight(!light)} className="chip max-sm:!hidden" aria-label="theme">{light ? "🌙" : "☀️"}</button>
             <Link href="/login" onClick={() => setMenu(false)} className="btn btn-gold !py-2 text-sm whitespace-nowrap max-sm:!hidden">{t("nav.login")}</Link>
-            <button onClick={() => setMenu(!menu)} className="flex h-10 items-center gap-2 rounded-full bg-fg px-3 text-sm font-bold text-bg sm:px-4" aria-expanded={menu}>
+            <button onClick={() => setMenu(!menu)} className="flex h-10 items-center gap-2 rounded-full bg-fg px-3 text-sm font-bold text-bg sm:px-4" aria-expanded={menu} aria-label={menu ? "close menu" : "menu"}>
               <span className="relative block h-3 w-5"><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 rotate-45" : "top-0"}`} /><span className={`absolute left-0 h-0.5 w-5 bg-bg transition-all ${menu ? "top-1.5 -rotate-45" : "top-3"}`} /></span>
               <span className="hidden sm:inline">{menu ? (lang === "zh" ? "收起" : "Close") : (lang === "zh" ? "選單" : "Menu")}</span>
             </button>
