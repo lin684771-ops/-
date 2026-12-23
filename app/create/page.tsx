@@ -1,7 +1,8 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { submitWork, fetchMySubmissions, SubType, Submission } from "@/lib/api";
+import Link from "next/link";
+import { fetchIsAdmin, submitWork, fetchMySubmissions, SubType, Submission } from "@/lib/api";
 import { supabaseReady } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { PageHead } from "@/components/ui";
@@ -35,9 +36,9 @@ function Create() {
   const sp = useSearchParams(); const [type, setType] = useState<SubType>(((sp.get("type") as SubType) || "murder"));
   const t = TYPES.find((x) => x.id === type)!;
   const [v, setV] = useState<Record<string, string>>({}); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
-  const [mine, setMine] = useState<Submission[]>([]);
+  const [mine, setMine] = useState<Submission[]>([]); const [admin, setAdmin] = useState(false);
   const load = () => supabaseReady && fetchMySubmissions().then((d) => d && setMine(d));
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); if (supabaseReady) fetchIsAdmin().then(setAdmin); }, []);
   useEffect(() => { setV({}); setMsg(""); }, [type]);
   const submit = async () => {
     for (const f of t.fields) if (f.req && !(v[f.k] ?? "").trim()) return setMsg((zh ? "請填寫：" : "Required: ") + (zh ? f.zh : f.en));
@@ -52,6 +53,7 @@ function Create() {
     <>
       <PageHead title={zh ? "創作者投稿" : "Submit your work"} sub={zh ? "分享劇本、PnP、配件或桌遊資訊。檔案不存放本站，請提供外部連結；審核通過後上架。" : "Share scripts, PnP, gear or games. Link to external sites; published after review."} />
       <div className="mx-auto max-w-2xl px-4 sm:px-5">
+        {admin && <Link href="/admin" className="chip on mb-4 !inline-flex">🛡 {zh ? "前往審核管理" : "Review queue"}</Link>}
         <div className="mb-5 flex gap-2 overflow-x-auto" data-noswipe>{TYPES.map((x) => <button key={x.id} className={`chip whitespace-nowrap ${type === x.id ? "on" : ""}`} onClick={() => setType(x.id)}>{zh ? x.zh : x.en}</button>)}</div>
         <div className="card space-y-4 p-5">
           {t.fields.map((f) => (

@@ -174,3 +174,17 @@ export function useApproved(type: SubType) {
   useEffect(() => { if (supabaseReady) fetchApproved(type).then((d) => d && setRows(d)); }, [type]);
   return rows;
 }
+
+// ---------- admin review ----------
+export const fetchIsAdmin = async (): Promise<boolean> => {
+  const { data: u } = await supabase.auth.getUser(); if (!u.user) return false;
+  const r = await supabase.from("profiles").select("is_admin").eq("id", u.user.id).maybeSingle();
+  return !r.error && !!r.data?.is_admin;
+};
+export type AdminRow = Submission & { author: string; created_at: string };
+export const fetchAllSubmissions = async (): Promise<AdminRow[] | null> => {
+  const r = await supabase.from("submissions").select("id,type,title,data,status,note,created_at,profiles(name)").order("id", { ascending: false });
+  return r.error ? null : r.data.map((x: any) => ({ ...x, author: x.profiles?.name ?? "?" }));
+};
+export const reviewSubmission = async (id: number, status: "pending" | "approved" | "rejected", note?: string) =>
+  !(await supabase.from("submissions").update({ status, note: note ?? null }).eq("id", id)).error;
