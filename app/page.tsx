@@ -7,7 +7,7 @@ import { useMarks } from "@/lib/marks";
 import { GameCard, Reveal } from "@/components/ui";
 import Board from "@/components/Board";
 
-const quick: [string, string, string, string][] = [["/games", "找桌遊", "Find games", "#F28C38"], ["/groups", "找人揪團", "Join a meetup", "#E8708A"], ["/learn", "學規則", "Learn rules", "#3FA7A0"], ["/table", "桌遊助手", "Game helper", "#6C8CF0"], ["/favorites", "我的收藏", "Favorites", "#F2C14E"]];
+const quick: [string, string, string, string][] = [["/games", "找桌遊", "Find games", "#F28C38"], ["/groups", "找人揪團", "Join a meetup", "#E8708A"], ["/learn", "學規則", "Learn rules", "#3FA7A0"], ["/table", "桌遊助手", "Game helper", "#6C8CF0"], ["/hosts", "預約主持人", "Book a host", "#F2C14E"]];
 
 export default function Home() {
   const { t, lang } = useI18n();

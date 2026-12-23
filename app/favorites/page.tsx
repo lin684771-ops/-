@@ -6,6 +6,7 @@ import { useGames, useLive, fetchVenues } from "@/lib/api";
 import { useMarks } from "@/lib/marks";
 import { useI18n } from "@/lib/i18n";
 import { GameCard, PageHead, Empty, MarkButtons, Reveal } from "@/components/ui";
+import SectionTabs from "@/components/SectionTabs";
 
 export default function Favorites() {
   const { lang, L } = useI18n();
@@ -18,6 +19,7 @@ export default function Favorites() {
   return (
     <>
       <PageHead title={lang === "zh" ? "我的收藏夾" : "My Favorites"} sub={lang === "zh" ? "在桌遊與桌遊店按下書籤即可收藏；登入後會跨裝置同步。" : "Tap the bookmark on a game or store. Sign in to sync across devices."} />
+      <SectionTabs set="lib" />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <div className="mb-6 flex gap-2">
           <button className={`chip ${tab === "game" ? "on" : ""}`} onClick={() => setTab("game")}>{lang === "zh" ? "桌遊" : "Games"} ({g.length})</button>

@@ -117,9 +117,11 @@ export const listings: Listing[] = [
 export const boards = ["全部", "新手討論", "規則問答", "自製遊戲", "二手交易", "揪團閒聊"];
 
 export const pnp = [
-  { id: 1, title: b("卡坦島：海盜擴充", "Catan: Pirates"), game: "catan", kind: b("擴充", "Expansion"), difficulty: 2, tags: ["擴充", "列印"], emoji: "🏴‍☠️", color: "#D7863D", author: "Moyu" },
-  { id: 2, title: b("密碼領域：自製詞庫", "Codenames: Custom Words"), game: "codenames", kind: b("詞庫", "Word pack"), difficulty: 1, tags: ["詞庫", "派對"], emoji: "📝", color: "#6C8CF0", author: "Kira" },
-  { id: 3, title: b("瘟疫危機：新角色卡", "Pandemic: New Roles"), game: "pandemic", kind: b("角色卡", "Role cards"), difficulty: 3, tags: ["角色", "合作"], emoji: "🧑‍⚕️", color: "#2FA39A", author: "阿凱" },
+  { id: 1, title: b("卡坦島：海盜擴充", "Catan: Pirates"), game: "catan", kind: b("擴充", "Expansion"), difficulty: 2, tags: ["擴充", "列印"], emoji: "🏴‍☠️", color: "#D7863D", author: "Moyu", type: "expansion", url: "https://boardgamegeek.com/" },
+  { id: 2, title: b("密碼領域：自製詞庫", "Codenames: Custom Words"), game: "codenames", kind: b("詞庫", "Word pack"), difficulty: 1, tags: ["詞庫", "派對"], emoji: "📝", color: "#6C8CF0", author: "Kira", type: "expansion", url: "https://boardgamegeek.com/" },
+  { id: 3, title: b("瘟疫危機：新角色卡", "Pandemic: New Roles"), game: "pandemic", kind: b("角色卡", "Role cards"), difficulty: 3, tags: ["角色", "合作"], emoji: "🧑‍⚕️", color: "#2FA39A", author: "阿凱", type: "expansion", url: "https://boardgamegeek.com/" },
+  { id: 4, title: b("迷你牌：小村莊建設", "Mini Village Builder"), game: "", kind: b("整款桌遊", "Full game"), difficulty: 2, tags: ["整款", "雙人", "9 張牌"], emoji: "🏘️", color: "#E8708A", author: "Moyu", type: "whole", url: "https://boardgamegeek.com/" },
+  { id: 5, title: b("單頁地城探險", "One-page Dungeon Crawl"), game: "", kind: b("整款桌遊", "Full game"), difficulty: 1, tags: ["整款", "單人", "骰子"], emoji: "🗝️", color: "#9B7BE8", author: "Kira", type: "whole", url: "https://boardgamegeek.com/" },
 ];
 
 export const releases = [
@@ -136,3 +138,20 @@ export const baseStats: Record<string, { likes: number; favs: number; views: num
   "venue:1": { likes: 88, favs: 120, views: 1800 }, "venue:2": { likes: 140, favs: 70, views: 2600 },
   "venue:3": { likes: 95, favs: 110, views: 1400 }, "venue:4": { likes: 60, favs: 45, views: 900 },
 };
+
+export const gear = [
+  { id: 1, name: b("卡坦島 3D 列印港口擴充", "Catan 3D-printed harbors"), kind: "3D 列印", game: "catan", price: 280, vendor: "Moyu 工作室", url: "https://www.printables.com/", emoji: "⚓", color: "#D7863D" },
+  { id: 2, name: b("通用卡牌收納盒（含分隔）", "Universal card organizer"), kind: "收納", game: "", price: 450, vendor: "桌遊小舖", url: "https://shopee.tw/", emoji: "🧰", color: "#3FA7A0" },
+  { id: 3, name: b("Meeple 木製玩家棋（8 色 40 入）", "Wooden meeples (8 colors)"), kind: "棋子配件", game: "", price: 120, vendor: "木頭人", url: "https://shopee.tw/", emoji: "🪵", color: "#F28C38" },
+  { id: 4, name: b("標準尺寸牌套（100 入）", "Card sleeves (100)"), kind: "牌套", game: "", price: 90, vendor: "桌遊小舖", url: "https://shopee.tw/", emoji: "🃏", color: "#6C8CF0" },
+  { id: 5, name: b("展翅翱翔 3D 鳥蛋與食物 Token", "Wingspan eggs & food tokens"), kind: "3D 列印", game: "wingspan", price: 350, vendor: "Kira Lab", url: "https://www.printables.com/", emoji: "🥚", color: "#E8708A" },
+  { id: 6, name: b("防滑桌墊（90×60）", "Playmat 90×60"), kind: "桌墊", game: "", price: 690, vendor: "墊子工坊", url: "https://shopee.tw/", emoji: "🟩", color: "#2FA39A" },
+];
+
+export const hosts = [
+  { id: 1, name: "阿凱", kind: "teach", region: "台北", price: 600, rating: 4.9, sessions: 120, games: ["卡坦島", "展翅翱翔", "瘟疫危機"], slots: ["週末下午", "平日晚上"], bio: b("專業桌遊教學，擅長 3 分鐘講完規則。", "Rules in 3 minutes, patient teacher.") },
+  { id: 2, name: "Momo", kind: "murder", region: "台中", price: 400, rating: 4.8, sessions: 86, games: ["劇本殺：雨夜山莊", "劇本殺：民國謎案"], slots: ["週五晚上", "週末全天"], bio: b("劇本殺資深 DM，氣氛控場一流。", "Veteran murder-mystery DM.") },
+  { id: 3, name: "小熊", kind: "trpg", region: "線上", price: 500, rating: 4.7, sessions: 64, games: ["D&D 5e", "克蘇魯的呼喚"], slots: ["平日晚上", "週日下午"], bio: b("TRPG GM，新手團專長。", "TRPG GM, beginner-friendly campaigns.") },
+  { id: 4, name: "Kira", kind: "teach", region: "高雄", price: 500, rating: 4.6, sessions: 41, games: ["密碼領域", "Dixit", "幽港迷城"], slots: ["週末全天"], bio: b("到店或外燴教學，適合公司活動。", "On-site teaching for events.") },
+  { id: 5, name: "Lynn", kind: "murder", region: "台北", price: 450, rating: 4.9, sessions: 150, games: ["劇本殺：深海迷航", "劇本殺：校園怪談"], slots: ["平日晚上", "週末晚上"], bio: b("可帶領 6–8 人沉浸式劇本殺。", "Immersive murder mystery for 6–8.") },
+];

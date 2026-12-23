@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { navGroups } from "@/lib/nav";
 import { usePathname } from "next/navigation";
 import { Meeple, Flower, Hourglass, Magnifier } from "./art";
+import { useDots } from "@/lib/notify";
 import MapMenu from "./MapMenu";
 import SearchPalette from "./SearchPalette";
 
@@ -14,7 +15,7 @@ export default function Nav() {
   const [search, setSearch] = useState(false);
   const [menu, setMenu] = useState(false);
   const [light, setLight] = useState(false);
-  const path = usePathname();
+  const path = usePathname(); const dots = useDots();
   const current = navGroups.find((g) => g.items.some((i) => path.startsWith(i.href)));
   const catColors = ["#F28C38", "#3FA7A0", "#6C8CF0", "#E8708A", "#F2C14E"];
   useEffect(() => {
@@ -33,9 +34,9 @@ export default function Nav() {
             <motion.span whileHover={{ rotate: [0, -12, 12, 0], y: -3 }} className="grid h-9 w-9 place-items-center"><Meeple size={34} /></motion.span>{t("brand")}
           </Link>
           <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="primary">
-            {([["/", "起點", "Home"], ["/games", "桌遊", "Games"], ["/forum", "社區", "Community"], ["/groups", "揪團", "Meetups"], ["/table", "桌遊助手", "Helper"], ["/favorites", "收藏", "Saved"]] as const).map(([h, zt, en]) => {
-              const on = h === "/" ? path === "/" : path.startsWith(h);
-              return <Link key={h} href={h} aria-current={on ? "page" : undefined} className={`relative rounded-full px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 hover:bg-line hover:text-gold ${on ? "bg-gold text-ink hover:!bg-gold hover:!text-ink" : "text-muted"}`}>{lang === "zh" ? zt : en}{on && <motion.span layoutId="navdot" className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold" />}</Link>;
+            {([["/", "起點", "Home"], ["/games", "桌遊", "Games"], ["/forum", "社區", "Community"], ["/groups", "揪團", "Meetups"], ["/venues", "找店找人", "Find"], ["/table", "桌遊助手", "Helper"]] as const).map(([h, zt, en]) => {
+              const on = h === "/" ? path === "/" : h === "/games" ? /^\/(games|new|pnp|gear|favorites)/.test(path) : h === "/venues" ? /^\/(venues|hosts|directory)/.test(path) : path.startsWith(h);
+              return <Link key={h} href={h} aria-current={on ? "page" : undefined} className={`relative rounded-full px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 hover:bg-line hover:text-gold ${on ? "bg-gold text-ink hover:!bg-gold hover:!text-ink" : "text-muted"}`}>{lang === "zh" ? zt : en}{((h === "/forum" && dots.forum) || (h === "/groups" && dots.groups)) && <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-[#FF3B30]" />}{on && <motion.span layoutId="navdot" className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold" />}</Link>;
             })}
           </nav>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">

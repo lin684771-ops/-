@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Game, tags } from "@/lib/data";
 import { useGames } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import SectionTabs from "@/components/SectionTabs";
 import { GameCard, PageHead, DataNote, Empty, Skeleton, SortChips } from "@/components/ui";
 import { useMarks } from "@/lib/marks";
 
@@ -18,6 +19,7 @@ export default function GamesView({ initial, live: initialLive }: { initial: Gam
   return (
     <>
       <PageHead title={t("nav.games")} note={<DataNote live={live || initialLive} loading={loading} />} />
+      <SectionTabs set="lib" />
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <div className="mb-8 flex flex-wrap items-center gap-2">
           <span className="mr-2 text-sm text-muted">{t("filterTags")}</span>

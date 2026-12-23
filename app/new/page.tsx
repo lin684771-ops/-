@@ -6,6 +6,7 @@ import { useLive, fetchReleases, fetchFunds } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { PageHead, Reveal, DataNote } from "@/components/ui";
 import { Hourglass } from "@/components/art";
+import SectionTabs from "@/components/SectionTabs";
 
 export default function New() {
   const { L, lang, t } = useI18n();
@@ -15,6 +16,7 @@ export default function New() {
   return (
     <>
       <PageHead title={lang === "zh" ? "新作與募資" : "New & Crowdfunding"} sub={lang === "zh" ? "即將發售的新桌遊與正在募資的作品" : "Upcoming releases and live campaigns"} note={<DataNote live={live} loading={loading} />} />
+      <SectionTabs set="lib" />
       <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-5">
         <section><h2 className="display mb-5 text-3xl font-bold">🆕 {lang === "zh" ? "即將發售" : "Coming soon"}</h2>
           <div className="space-y-3">{rel.map((r, i) => (
